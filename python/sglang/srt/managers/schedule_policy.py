@@ -76,6 +76,9 @@ from sglang.srt.mem_cache.unified_cache.components import (
 from sglang.srt.mem_cache.unified_radix_cache import UnifiedRadixCache
 
 if TYPE_CHECKING:
+    from sglang.srt.managers.scheduler_components.spec_policy.restore_admission import (
+        RestoreAdmission,
+    )
     from sglang.srt.mem_cache.allocator import BaseTokenToKVPoolAllocator
 
 # Clip the estimation of max_new_tokens for the request whose max_new_tokens is very large.
@@ -568,6 +571,7 @@ class AddReqResult(Enum):
     CONTINUE = auto()  # Continue to add requests
     NO_TOKEN = auto()  # No token left
     OTHER = auto()  # Other reasons to stop adding requests
+    DEFER_RESTORE = auto()  # Keep this request queued and consider the next one
 
 
 @dataclass(frozen=True, slots=True)
@@ -625,6 +629,7 @@ class PrefillAdder:
         self.memory_budget = token_to_kv_pool_allocator.create_prefill_budget(
             tree_cache, num_mixed_decode_tokens=num_mixed_decode_tokens
         )
+        self.restore_admission: Optional[RestoreAdmission] = None
 
         self.req_states = None
         self.can_run_list = []
@@ -1342,6 +1347,16 @@ class PrefillAdder:
         if req.sampling_params.ignore_eos and getattr(self.tree_cache, "disable", True):
             return self.add_one_req_ignore_eos(req)
 
+        restore_admission = self.restore_admission
+        if (
+            restore_admission is not None
+            and req.host_hit_length >= max(1, self.tree_cache.load_back_threshold)
+            and not restore_admission.allows(
+                req.host_hit_length, req.time_stats.wait_queue_entry_time
+            )
+        ):
+            return AddReqResult.DEFER_RESTORE
+
         # Reserve page_size for page-alignment overhead: the paged allocator may
         # consume one extra page per request (see alloc_extend), which
         # _update_prefill_budget also deducts.
@@ -1447,6 +1462,11 @@ class PrefillAdder:
                 if loaded is None:
                     return AddReqResult.OTHER
                 req.host_loaded_length, req.last_node = loaded
+                if restore_admission is not None:
+                    restore_admission.record_restore(
+                        req.host_loaded_length,
+                        queue_entry_time=req.time_stats.wait_queue_entry_time,
+                    )
                 if 0 < req.host_loaded_length < promised_host_hit:
                     raise RuntimeError(
                         "HiCache load-back must commit all promised FULL tokens or none: "

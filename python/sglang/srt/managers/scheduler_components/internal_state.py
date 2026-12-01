@@ -123,6 +123,15 @@ class SchedulerInternalStateController:
         accept_length = self._average_accept_length()
         if accept_length is not None:
             state["avg_spec_accept_length"] = accept_length
+        controller = getattr(scheduler, "spec_policy", None)
+        if controller is not None:
+            state["spec_policy_stats"] = {
+                "verify_width_step_ct": {
+                    str(width): count
+                    for width, count in controller.verify_width_step_ct.items()
+                },
+                "restore_admission_ct": dict(controller.restore_admission_ct),
+            }
         if scheduler.spec_algorithm.is_dspark() and scheduler.draft_worker is not None:
             info_record = scheduler.draft_worker.dump_info_records()
             if info_record is not None:

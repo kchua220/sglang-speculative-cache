@@ -13,6 +13,14 @@ class PoolUsage(msgspec.Struct, frozen=True):
     available: int
 
 
+class HiCacheObservation(msgspec.Struct, frozen=True):
+    host_used_tokens: int
+    host_capacity_tokens: int
+    pending_restore_tokens: int
+    load_back_ms_per_token: Optional[float] = None
+    completed_restore_batches: int = 0
+
+
 class Observation(msgspec.Struct, frozen=True, omit_defaults=True):
     """What the policy sees after one scheduler step."""
 
@@ -36,6 +44,7 @@ class Observation(msgspec.Struct, frozen=True, omit_defaults=True):
     free_gpu_bytes: Optional[int] = None
     # Current token KV capacity: used + evictable + available.
     kv_capacity_tokens: Optional[int] = None
+    hicache: Optional[HiCacheObservation] = None
 
 
 class SpecPolicyPlan(msgspec.Struct, frozen=True, omit_defaults=True):
@@ -51,3 +60,5 @@ class SpecPolicyPlan(msgspec.Struct, frozen=True, omit_defaults=True):
     spec_paused: Optional[bool] = None
     # DFlash verify window per request (1..block size); None = the full block.
     verify_width: Optional[int] = None
+    # New logical FULL tokens allowed per prefill pass. None is unrestricted.
+    restore_budget_tokens: Optional[int] = None

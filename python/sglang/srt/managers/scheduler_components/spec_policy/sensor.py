@@ -4,6 +4,7 @@ from typing import Optional
 
 from sglang.srt.managers.scheduler_components.pool_stats_observer import PoolStats
 from sglang.srt.managers.scheduler_components.spec_policy.types import (
+    HiCacheObservation,
     Observation,
     PoolUsage,
 )
@@ -47,6 +48,7 @@ class SpecPolicySensor:
         pool_stats: PoolStats,
         now: float,
         free_gpu_bytes: Optional[int] = None,
+        hicache: Optional[HiCacheObservation] = None,
     ) -> Observation:
         self._step += 1
         step_ms = num_accept_tokens = None
@@ -79,6 +81,7 @@ class SpecPolicySensor:
             accept_length_ema=self._accept_length_ema,
             num_verify_tokens_per_req=self._num_verify_tokens_per_req,
             free_gpu_bytes=free_gpu_bytes,
+            hicache=hicache,
             kv_capacity_tokens=(
                 pool_stats.full_num_used
                 + pool_stats.full_evictable_size

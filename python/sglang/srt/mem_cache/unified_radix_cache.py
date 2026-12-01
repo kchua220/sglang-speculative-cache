@@ -109,6 +109,9 @@ from sglang.srt.utils.common import ceil_align
 if TYPE_CHECKING:
     from sglang.srt.managers.cache_controller import HiCacheAck
     from sglang.srt.managers.schedule_batch import Req, ReqKvInfo
+    from sglang.srt.managers.scheduler_components.spec_policy.types import (
+        HiCacheObservation,
+    )
     from sglang.srt.mem_cache.cache_init_params import CacheInitParams
     from sglang.srt.mem_cache.hybrid_cache.hybrid_cache_controller import (
         PrefetchOperation,
@@ -173,6 +176,8 @@ class _OngoingPrefetch(NamedTuple):
 
 
 class UnifiedRadixCache(BasePrefixCache):
+    observe_restore_timing = False
+
     def __init__(
         self,
         params: CacheInitParams,
@@ -399,6 +404,8 @@ class UnifiedRadixCache(BasePrefixCache):
         self.session.slots.clear()
         self.ongoing_write_through: dict[int, _OngoingWriteThrough] = {}
         self.ongoing_load_back: dict[int, _OngoingLoadBack] = {}
+        self._load_back_ms_per_token: Optional[float] = None
+        self._completed_restore_batches = 0
         self.enable_storage = False
         self.prefetch_loaded_tokens_by_reqid: dict[CacheRequestHandle, int] = {}
         self.prefetch_loaded_storage_start_by_reqid: dict[CacheRequestHandle, int] = {}
@@ -3421,6 +3428,25 @@ class UnifiedRadixCache(BasePrefixCache):
                 # Unpin the loaded nodes; host copies stay as reclaimable duplicates.
                 self.tree_core.finish_load_back(node)
 
+            duration_ms = None
+            if self.observe_restore_timing and ack.num_tokens > 0:
+                self._completed_restore_batches += 1
+            if ack.timing_enabled and (
+                self.metrics_collector is not None or self.observe_restore_timing
+            ):
+                duration_ms = ack.start_event.elapsed_time(ack.finish_event)
+                if (
+                    self.observe_restore_timing
+                    and ack.num_tokens > 0
+                    and duration_ms > 0
+                ):
+                    sample = duration_ms / ack.num_tokens
+                    previous = self._load_back_ms_per_token
+                    self._load_back_ms_per_token = (
+                        sample
+                        if previous is None
+                        else previous + 0.1 * (sample - previous)
+                    )
             if self.metrics_collector is not None:
                 for pool, num_tokens in (ack.num_tokens_by_pool or {}).items():
                     if num_tokens > 0:
@@ -3429,14 +3455,42 @@ class UnifiedRadixCache(BasePrefixCache):
                         )
                 if ack.num_bytes > 0:
                     self.metrics_collector.increment_load_back_num_bytes(ack.num_bytes)
-                if ack.timing_enabled:
-                    duration_ms = ack.start_event.elapsed_time(ack.finish_event)
+                if duration_ms is not None:
                     self.metrics_collector.observe_load_back_duration(
                         duration_ms / 1000.0
                     )
             finish_count -= 1
 
     # ---- HiCache: Scheduler Entry Points ----
+
+    def supports_restore_policy(self) -> bool:
+        return (
+            self.cache_controller is not None
+            and self.cache_controller.write_policy == "write_through"
+            and self.tree_components == (ComponentType.FULL,)
+            and not self.enable_storage
+            and self.buffer_pipeline is None
+            and self.linker is None
+        )
+
+    def observe_restore_pressure(self) -> Optional[HiCacheObservation]:
+        from sglang.srt.managers.scheduler_components.spec_policy.types import (
+            HiCacheObservation,
+        )
+
+        if not self.supports_restore_policy():
+            return None
+        host_pool = self.cache_controller.mem_pool_host
+        return HiCacheObservation(
+            host_used_tokens=host_pool.size - host_pool.available_size(),
+            host_capacity_tokens=host_pool.size,
+            pending_restore_tokens=sum(
+                len(op.device_indices) for op in self.cache_controller.load_queue
+            )
+            + sum(ack.num_tokens for ack in self.cache_controller.ack_load_queue),
+            load_back_ms_per_token=self._load_back_ms_per_token,
+            completed_restore_batches=self._completed_restore_batches,
+        )
 
     @rank_consensus(same_params=["params.host_hit_length"])
     def init_load_back(

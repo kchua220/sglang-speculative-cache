@@ -1,10 +1,15 @@
 from __future__ import annotations
 
+import math
 from typing import Optional, Protocol, Sequence
 
 import msgspec
 
 from sglang.srt.managers.scheduler_components.spec_policy.ledger import MemoryLedger
+from sglang.srt.managers.scheduler_components.spec_policy.restore_admission import (
+    RESTORE_POLICIES,
+    RestorePolicyConfig,
+)
 from sglang.srt.managers.scheduler_components.spec_policy.types import (
     Observation,
     SpecPolicyPlan,
@@ -70,6 +75,7 @@ _WIDTH_MIN_UTILIZATION = 0.5
 # Arbitrary; a window closes once its steps verified this many tokens, so a wide
 # window under load (16 x 64 tokens per step) measures in 16 steps, not 64.
 _WIDTH_WINDOW_VERIFY_TOKENS = 16384
+_RESTORE_ACTIVITY_STEPS = 16
 
 
 class SpecPolicy(Protocol):
@@ -533,6 +539,111 @@ class SpecWidthPolicy:
         self._steps_since_decision = 0
 
 
+class RestoreAwareWidthPolicy:
+    """Share decode and restore pressure signals without resizing KV reservations."""
+
+    def __init__(
+        self, *, widths: Sequence[int], config: RestorePolicyConfig, coordinate: bool
+    ) -> None:
+        self._widths = tuple(sorted(set(widths), reverse=True))
+        self._full_width = self._widths[0]
+        self._narrow_widths = tuple(
+            width for width in self._widths if width <= self._full_width // 2
+        )
+        self._width_policy = SpecWidthPolicy(widths=self._widths)
+        self._coordinate = coordinate
+        self._config = config
+        self._narrow = False
+        self._completed_restore_batches = 0
+        self._last_restore_step = -_RESTORE_ACTIVITY_STEPS
+
+    def _restore_budget(self, observation: Observation) -> Optional[int]:
+        cache = observation.hicache
+        if (
+            cache is None
+            or cache.host_used_tokens == 0
+            or observation.num_running == 0
+            or observation.num_queued == 0
+        ):
+            return None
+
+        kv = observation.kv
+        capacity = (
+            observation.kv_capacity_tokens or kv.used + kv.evictable + kv.available
+        )
+        headroom = kv.available + kv.evictable
+        reserve = max(
+            2 * self._full_width * observation.num_running,
+            math.ceil(self._config.headroom_fraction * capacity),
+        )
+        burst = 2048
+        ms_per_token = cache.load_back_ms_per_token
+        transfer_tokens = (
+            int(min(burst, self._config.target_ms / ms_per_token))
+            if ms_per_token is not None and ms_per_token > 0
+            else burst
+        )
+        if (
+            headroom > 2 * reserve
+            and (
+                kv.available >= reserve
+                or 2 * cache.host_used_tokens < cache.host_capacity_tokens
+            )
+            and cache.pending_restore_tokens < transfer_tokens
+            and transfer_tokens == burst
+        ):
+            return None
+        # Pending loads already own GPU slots, so charge them only to transfer capacity.
+        return max(
+            0, min(headroom - reserve, transfer_tokens - cache.pending_restore_tokens)
+        )
+
+    def _recent_restore_activity(self, observation: Observation) -> bool:
+        cache = observation.hicache
+        if (
+            cache is None
+            or cache.completed_restore_batches < self._completed_restore_batches
+        ):
+            self._completed_restore_batches = 0
+            self._last_restore_step = -_RESTORE_ACTIVITY_STEPS
+        if cache is None:
+            return False
+        if cache.pending_restore_tokens > 0 or (
+            cache.completed_restore_batches > self._completed_restore_batches
+        ):
+            self._last_restore_step = observation.step
+        self._completed_restore_batches = cache.completed_restore_batches
+        return observation.step - self._last_restore_step < _RESTORE_ACTIVITY_STEPS
+
+    def decide(
+        self, *, observation: Observation, current: SpecPolicyPlan
+    ) -> SpecPolicyPlan:
+        budget = self._restore_budget(observation)
+        narrow = False
+        active = self._coordinate and self._recent_restore_activity(observation)
+        if active and budget is not None and self._narrow_widths:
+            batch_size = observation.num_running
+            observed_width = observation.num_verify_tokens_per_req
+            accept_length = observation.accept_length_ema
+            narrow = self._narrow_widths[
+                0
+            ] * batch_size >= _WIDTH_MIN_VERIFY_TOKENS and (
+                self._narrow
+                or (
+                    observed_width is not None
+                    and accept_length is not None
+                    and accept_length < _WIDTH_MIN_UTILIZATION * observed_width
+                )
+            )
+        if narrow != self._narrow:
+            self._narrow = narrow
+            self._width_policy = SpecWidthPolicy(
+                widths=self._narrow_widths if narrow else self._widths
+            )
+        plan = self._width_policy.decide(observation=observation, current=current)
+        return msgspec.structs.replace(plan, restore_budget_tokens=budget)
+
+
 class CompositePolicy:
     """Each member owns its own plan fields; they are applied in order."""
 
@@ -558,6 +669,7 @@ def build_spec_policy(
     sps_table_path: Optional[str],
     ledger: Optional[MemoryLedger] = None,
     verify_widths: Sequence[int] = (),
+    restore_config: Optional[RestorePolicyConfig] = None,
 ) -> SpecPolicy:
     if name == "observe":
         return ObservePolicy()
@@ -569,6 +681,14 @@ def build_spec_policy(
         return SpecRegimePolicy()
     if name == "width":
         return SpecWidthPolicy(widths=verify_widths)
+    if name in RESTORE_POLICIES:
+        if not verify_widths or restore_config is None:
+            raise ValueError(
+                "Restore policies require DFlash widths and a restore config"
+            )
+        return RestoreAwareWidthPolicy(
+            widths=verify_widths, config=restore_config, coordinate=name == "joint"
+        )
     if name == "conditional":
         return CompositePolicy(
             [

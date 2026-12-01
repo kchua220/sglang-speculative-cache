@@ -265,6 +265,8 @@ class Spec(msgspec.Struct):
             "regime",
             "conditional",
             "width",
+            "joint",
+            "restore-budget",
         ],
         "Scheduler-side policy layer that reads speculative-decoding and memory-pool "
         "signals each step and adjusts speculation. 'none' disables it; 'observe' "
@@ -283,8 +285,21 @@ class Spec(msgspec.Struct):
         "verify window to whichever measured decode goodput favors: for DFlash "
         "(greedy draft head) between 1 and the block size, for EAGLE with "
         "--speculative-adaptive between its candidate step counts (it replaces the "
-        "acceptance-based step switching).",
+        "acceptance-based step switching). 'joint' coordinates DFlash verify width "
+        "with HiCache restore admission; 'restore-budget' uses the same admission "
+        "controller with the original goodput-based width policy.",
     ] = "none"
+    speculative_restore_target_ms: A[
+        float, "Target GPU-stream time for a batch of HiCache restores under pressure."
+    ] = 25.0
+    speculative_restore_max_wait_ms: A[
+        float,
+        "Queue age after which one restore per pass can bypass the policy budget.",
+    ] = 250.0
+    speculative_restore_headroom_fraction: A[
+        float,
+        "Fraction of the GPU KV pool to protect from new restores under pressure.",
+    ] = 0.1
     speculative_policy_trace_path: A[
         Optional[str],
         "JSONL file the speculative policy layer appends one observation and plan "

@@ -2601,6 +2601,8 @@ class Scheduler(
                 trace_path=get_spec().speculative_policy_trace_path,
                 is_trace_writer=get_parallel().tp_rank == 0,
                 grow_kv_pool=self.grow_kv_capacity,
+                tree_cache=self.tree_cache,
+                enable_priority_preemption=self.enable_priority_preemption,
                 ledger=build_memory_ledger(
                     target_runner=self.tp_worker.model_runner,
                     draft_runners=(
@@ -4109,6 +4111,10 @@ class Scheduler(
             waiting_queue_len=len(self.waiting_queue),
             prefill_tile_block_m=prefill_tile_block_m,
         )
+        if self.spec_policy is not None:
+            adder.restore_admission = self.spec_policy.new_restore_admission(
+                num_running=running_bs
+            )
 
         if self.chunked_req is not None:
             self.chunked_req.init_next_round_input()
@@ -4209,7 +4215,7 @@ class Scheduler(
                 truncation_align_size=self.truncation_align_size,
             )
 
-            if self.enable_lora:
+            if self.enable_lora and res != AddReqResult.DEFER_RESTORE:
                 running_loras.add(req.lora_id)
 
             if res != AddReqResult.CONTINUE:
@@ -4233,7 +4239,12 @@ class Scheduler(
                             req.kv.mamba_pool_idx.unsqueeze(-1)
                         )
                         req.kv.mamba_pool_idx = None
+                if res == AddReqResult.DEFER_RESTORE:
+                    continue
                 break
+
+        if self.spec_policy is not None:
+            self.spec_policy.trace_restore_admission(adder.restore_admission)
 
         if mamba_allocator is not None:
             mamba_allocator.alloc_group_end()
