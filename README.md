@@ -1,6 +1,6 @@
 # Joint Prefix Cache Management for Speculative LLM Serving
 
-**Kevin Chuang · Columbia University graduate systems research project**
+**Columbia University graduate systems research project**
 
 Under GPU KV-cache pressure, DFlash verification consumes GPU compute while
 HiCache restores reusable prefixes from CPU memory. Those restores consume
