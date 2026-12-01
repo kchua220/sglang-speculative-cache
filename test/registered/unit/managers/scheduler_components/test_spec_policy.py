@@ -36,15 +36,22 @@ from sglang.srt.managers.scheduler_components.spec_policy.policy import (  # noq
     LoadAwareVerifyPolicy,
     MemoryHeadroomPolicy,
     PriorityWeightPolicy,
+    RestoreAwareWidthPolicy,
     SpecRegimePolicy,
     SpecWidthPolicy,
+    build_spec_policy,
     dflash_width_ladder,
     knee_tokens_from_sps,
+)
+from sglang.srt.managers.scheduler_components.spec_policy.restore_admission import (  # noqa: E402
+    RestoreAdmission,
+    RestorePolicyConfig,
 )
 from sglang.srt.managers.scheduler_components.spec_policy.sensor import (  # noqa: E402
     SpecPolicySensor,
 )
 from sglang.srt.managers.scheduler_components.spec_policy.types import (  # noqa: E402
+    HiCacheObservation,
     Observation,
     PoolUsage,
     SpecPolicyPlan,
@@ -379,6 +386,153 @@ def _width_steps(policy, plan, *, steps, batch_size, survival=0.6):
     return plan
 
 
+class TestRestoreAwareWidthPolicy(CustomTestCase):
+    def setUp(self):
+        self.config = RestorePolicyConfig()
+        self.widths = dflash_width_ladder(16)
+
+    def observation(self, *, kv=None, pending=0, cost=None, host_used=9000, running=16):
+        return Observation(
+            step=1,
+            forward_mode="DECODE",
+            batch_size=running,
+            num_running=running,
+            num_queued=4,
+            kv=kv or PoolUsage(8650, 850, 500),
+            accept_length_ema=2.0,
+            num_verify_tokens_per_req=16,
+            hicache=HiCacheObservation(host_used, 12000, pending, cost),
+        )
+
+    def test_only_joint_limits_width_under_pressure_and_recovers(self):
+        plans = {}
+        for name in ("joint", "restore-budget"):
+            policy = build_spec_policy(
+                name=name,
+                sps_table_path=None,
+                restore_config=self.config,
+                verify_widths=self.widths,
+            )
+            plans[name] = policy.decide(
+                observation=self.observation(pending=30), current=SpecPolicyPlan()
+            )
+            idle = policy.decide(
+                observation=self.observation(running=0), current=plans[name]
+            )
+            self.assertIsNone(idle.restore_budget_tokens)
+            self.assertEqual(idle.verify_width, 16)
+        self.assertEqual(plans["joint"].verify_width, 8)
+        self.assertEqual(plans["restore-budget"].verify_width, 16)
+        self.assertEqual(plans["joint"].restore_budget_tokens, 350)
+        self.assertEqual(plans["restore-budget"].restore_budget_tokens, 350)
+
+    def test_timed_backlog_consumes_transfer_allowance(self):
+        policy = RestoreAwareWidthPolicy(
+            widths=self.widths, config=self.config, coordinate=True
+        )
+        for kv, pending, cost, expected in (
+            (PoolUsage(7000, 1500, 1500), 30, 0.25, 70),
+            (PoolUsage(7000, 1500, 1500), 110, 0.25, 0),
+            (PoolUsage(9500, 250, 250), 0, None, 0),
+            (PoolUsage(7000, 1500, 1500), 0, None, None),
+        ):
+            with self.subTest(kv=kv, pending=pending, cost=cost):
+                plan = policy.decide(
+                    observation=self.observation(kv=kv, pending=pending, cost=cost),
+                    current=SpecPolicyPlan(),
+                )
+                self.assertEqual(plan.restore_budget_tokens, expected)
+
+    def test_eviction_pressure_depends_on_host_occupancy(self):
+        policy = RestoreAwareWidthPolicy(
+            widths=self.widths, config=self.config, coordinate=True
+        )
+        kv = PoolUsage(6500, 3000, 500)
+        for used, expected in ((5000, None), (9000, 2048)):
+            plan = policy.decide(
+                observation=self.observation(kv=kv, host_used=used),
+                current=SpecPolicyPlan(),
+            )
+            self.assertEqual(plan.restore_budget_tokens, expected)
+
+    def test_joint_needs_recent_restore_traffic_to_change_width(self):
+        policy = RestoreAwareWidthPolicy(
+            widths=self.widths, config=self.config, coordinate=True
+        )
+        observation = self.observation()
+        plan = policy.decide(observation=observation, current=SpecPolicyPlan())
+        self.assertEqual(plan.restore_budget_tokens, 350)
+        self.assertEqual(plan.verify_width, 16)
+
+        observation = msgspec.structs.replace(
+            observation,
+            hicache=HiCacheObservation(9000, 12000, 0, completed_restore_batches=1),
+        )
+        plan = policy.decide(observation=observation, current=plan)
+        self.assertEqual(plan.verify_width, 8)
+        plan = policy.decide(
+            observation=msgspec.structs.replace(observation, step=100),
+            current=plan,
+        )
+        self.assertEqual(plan.restore_budget_tokens, 350)
+        self.assertEqual(plan.verify_width, 16)
+
+    def test_light_pressure_and_budget_ablation_keep_goodput_search(self):
+        cases = (
+            (
+                RestoreAwareWidthPolicy(
+                    widths=self.widths, config=self.config, coordinate=True
+                ),
+                None,
+            ),
+            (
+                RestoreAwareWidthPolicy(
+                    widths=self.widths, config=self.config, coordinate=False
+                ),
+                HiCacheObservation(9000, 12000, 100, 0.1),
+            ),
+        )
+        for policy, cache in cases:
+            normal = SpecWidthPolicy(widths=self.widths)
+            normal_plan = plan = SpecPolicyPlan()
+            for step in range(450):
+                observation = msgspec.structs.replace(
+                    self.observation(running=64),
+                    step=step,
+                    num_verify_tokens_per_req=normal_plan.verify_width or 16,
+                    step_ms=10.0,
+                    num_accept_tokens=160,
+                    hicache=cache,
+                )
+                normal_plan = normal.decide(
+                    observation=observation, current=normal_plan
+                )
+                plan = policy.decide(observation=observation, current=plan)
+                self.assertEqual(plan.verify_width, normal_plan.verify_width)
+
+    def test_restore_budget_allows_one_successful_age_bypass(self):
+        admission = RestoreAdmission(100, now=10, max_wait_ms=250)
+        self.assertFalse(admission.allows(120, queue_entry_time=9.9))
+        self.assertTrue(admission.allows(120, queue_entry_time=9.5))
+        admission.record_restore(0)
+        self.assertTrue(admission.allows(120, queue_entry_time=9.5))
+        admission.record_restore(100)
+        self.assertTrue(admission.allows(120, queue_entry_time=9.5))
+        admission.record_restore(120)
+        self.assertFalse(admission.allows(120, queue_entry_time=9.0))
+        self.assertTrue(admission.allows(0, queue_entry_time=9.0))
+
+    def test_spec_policy_rejects_invalid_restore_config(self):
+        for kwargs in (
+            {"target_ms": 0.0},
+            {"max_wait_ms": float("nan")},
+            {"headroom_fraction": 1.0},
+        ):
+            with self.subTest(kwargs=kwargs):
+                with self.assertRaises(ValueError):
+                    RestorePolicyConfig(**kwargs)
+
+
 class TestSpecWidthPolicy(CustomTestCase):
     def test_climbs_to_the_best_width_for_each_load(self):
         from sglang.srt.managers.scheduler_components.spec_policy import policy as mod
@@ -705,6 +859,100 @@ class TestMemoryHeadroomPolicy(CustomTestCase):
 
 
 class TestSpecPolicyController(CustomTestCase):
+    def test_joint_controller_wires_restore_cap_and_disables_it_when_idle(self):
+        from sglang.srt.mem_cache.unified_radix_cache import UnifiedRadixCache
+        from sglang.srt.runtime_context import get_context
+        from sglang.srt.speculative.dflash_worker_v2 import DFlashWorkerV2
+
+        worker = Mock(spec=DFlashWorkerV2, supports_verify_width=True, block_size=16)
+        cache = Mock(spec=UnifiedRadixCache)
+        cache.supports_restore_policy.return_value = True
+        cache.observe_restore_pressure.return_value = HiCacheObservation(
+            9000, 12000, 100, 0.1
+        )
+        with get_context().override_server_args(device="cuda"):
+            controller = SpecPolicyController(
+                policy_name="joint",
+                sps_table_path=None,
+                draft_worker=worker,
+                trace_path=None,
+                is_trace_writer=False,
+                tree_cache=cache,
+            )
+            controller.on_batch_result(
+                forward_mode=ForwardMode.DECODE,
+                batch_size=16,
+                num_correct_drafts=16,
+                num_verify_tokens_per_req=16,
+                num_running=16,
+                num_queued=4,
+                pool_stats=_pool_stats(),
+                reqs=[],
+            )
+        self.assertEqual(controller.plan.verify_width, 8)
+        self.assertEqual(controller.verify_width_step_ct, {16: 1})
+        admission = controller.new_restore_admission(num_running=16)
+        self.assertEqual(admission.remaining_tokens, 150)
+        self.assertFalse(admission.allows(200, admission.now))
+        admission.record_restore(100)
+        aged_entry = admission.now - 1
+        self.assertTrue(admission.allows(75, aged_entry))
+        admission.record_restore(75, queue_entry_time=aged_entry)
+        controller.trace_restore_admission(admission)
+        self.assertEqual(
+            controller.restore_admission_ct,
+            {
+                "deferred_request_ct": 1,
+                "regular_token_ct": 100,
+                "bypass_token_ct": 75,
+                "bypass_pass_ct": 1,
+                "aged_bypass_pass_ct": 1,
+            },
+        )
+        self.assertIsNone(controller.new_restore_admission(num_running=0))
+        cache.supports_restore_policy.return_value = False
+        self.assertIsNone(controller.new_restore_admission(num_running=16))
+
+    def test_restore_snapshot_counts_queued_and_inflight_work_and_ack_timing(self):
+        from sglang.srt.managers.cache_controller import HiCacheAck
+        from sglang.srt.mem_cache.unified_cache.component_type import ComponentType
+        from sglang.srt.mem_cache.unified_radix_cache import UnifiedRadixCache
+
+        cache = object.__new__(UnifiedRadixCache)
+        cache.tree_components = (ComponentType.FULL,)
+        cache.tree_core = SimpleNamespace(finish_load_back=lambda _: None)
+        cache.enable_storage = False
+        cache.buffer_pipeline = cache.linker = None
+        cache.observe_restore_timing = True
+        cache.metrics_collector = None
+        cache._load_back_ms_per_token = None
+        cache._completed_restore_batches = 0
+        cache.ongoing_load_back = {1: (1, None, None)}
+        cache.dec_lock_ref = cache.dec_host_lock_ref = lambda *_: None
+        ack = HiCacheAck(
+            start_event=SimpleNamespace(elapsed_time=lambda _: 10.0),
+            finish_event=SimpleNamespace(synchronize=lambda: None),
+            node_ids=[1],
+            num_tokens=100,
+            timing_enabled=True,
+        )
+        cache.cache_controller = SimpleNamespace(
+            write_policy="write_through",
+            mem_pool_host=SimpleNamespace(size=1000, available_size=lambda: 400),
+            load_queue=[SimpleNamespace(device_indices=range(50))],
+            ack_load_queue=[ack],
+        )
+        before = cache.observe_restore_pressure()
+        self.assertEqual(before, HiCacheObservation(600, 1000, 150))
+
+        cache.loading_check(finish_count=1)
+
+        after = cache.observe_restore_pressure()
+        self.assertEqual(after, HiCacheObservation(600, 1000, 50, 0.1, 1))
+        self.assertEqual(cache.ongoing_load_back, {})
+        cache.enable_storage = True
+        self.assertIsNone(cache.observe_restore_pressure())
+
     def test_observe_policy_traces_without_acting(self):
         worker = Mock()
         with tempfile.TemporaryDirectory() as tmp:
@@ -735,6 +983,7 @@ class TestSpecPolicyController(CustomTestCase):
         self.assertEqual(header, {"ledger": None})
         self.assertEqual([r["observation"]["step"] for r in records], [1, 2, 3])
         self.assertEqual(records[0]["observation"]["forward_mode"], "DECODE")
+        self.assertNotIn("hicache", records[0]["observation"])
         self.assertEqual(records[0]["plan"], {})
         worker.set_dspark_forced_budget_frac.assert_not_called()
 

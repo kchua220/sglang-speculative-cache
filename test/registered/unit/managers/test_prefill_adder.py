@@ -12,6 +12,9 @@ from sglang.srt.managers.schedule_policy import (
     SchedulePolicy,
     estimate_prefill_extend_tile_metrics,
 )
+from sglang.srt.managers.scheduler_components.spec_policy.restore_admission import (
+    RestoreAdmission,
+)
 from sglang.srt.mem_cache.allocator.hisparse import HiSparseTokenToKVPoolAllocator
 from sglang.srt.mem_cache.allocator.page_interleave import PageInterleavePoolAllocator
 from sglang.srt.mem_cache.allocator.swa import SWATokenToKVPoolAllocator
@@ -274,6 +277,41 @@ class TestPrefillAdder(CustomTestCase):
         self.mock_tree_cache.init_load_back.assert_called_once()
         self.assertEqual(adder.can_run_list, [])
         self.assertIsNone(req.extend_end)
+
+    def test_restore_budget_defers_host_hit_but_keeps_device_hit_admissible(self):
+        adder = self.create_shortest_prefill_adder()
+        adder.restore_admission = RestoreAdmission(0, now=10, max_wait_ms=250)
+        self.mock_tree_cache.load_back_threshold = 1
+        host_req = self.create_shared_req("host")
+        host_req.host_hit_length = 8
+        host_req.needs_host_load_back.return_value = True
+        host_req.best_match_node = host_req.last_node
+        host_req.time_stats.wait_queue_entry_time = 9.9
+        device_req = self.create_shared_req("device")
+        device_req.prefix_len = 8
+
+        def add(req):
+            return adder.add_one_req(
+                req, has_chunked_req=False, truncation_align_size=None
+            )
+
+        self.assertEqual(add(host_req), AddReqResult.DEFER_RESTORE)
+        self.assertEqual(host_req.host_loaded_length, 0)
+        self.assertEqual(add(device_req), AddReqResult.CONTINUE)
+        self.assertEqual(adder.can_run_list, [device_req])
+
+        host_req.time_stats.wait_queue_entry_time = 9.5
+        self.mock_tree_cache.init_load_back.return_value = (8, host_req.last_node)
+        self.mock_token_allocator.available_size.return_value = 0
+        self.assertEqual(add(host_req), AddReqResult.NO_TOKEN)
+        self.assertEqual(host_req.host_loaded_length, 0)
+        self.assertFalse(adder.restore_admission.bypass_used)
+
+        self.mock_token_allocator.available_size.return_value = 32768
+        self.assertEqual(add(host_req), AddReqResult.CONTINUE)
+        self.assertEqual(adder.can_run_list, [device_req, host_req])
+        self.assertEqual(host_req.host_loaded_length, 8)
+        self.assertTrue(adder.restore_admission.bypass_used)
 
     def test_shortest_prefill_preserves_memory_admission(self):
         adder = self.create_shortest_prefill_adder()
