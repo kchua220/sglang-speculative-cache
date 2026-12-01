@@ -1,4 +1,54 @@
-# SGLang: Fast inference for LLMs and multimodal models
+# Joint Prefix Cache Management for Speculative LLM Serving
+
+**Kevin Chuang · Columbia University graduate systems research project**
+
+Under GPU KV-cache pressure, DFlash verification consumes GPU compute while
+HiCache restores reusable prefixes from CPU memory. Those restores consume
+transfer time and GPU KV slots. This project asks whether a serving scheduler
+can coordinate verification width and restore admission to improve throughput,
+latency, or cache reuse.
+
+## Controller and contributions
+
+The opt-in `joint` controller uses GPU KV headroom, CPU cache occupancy,
+pending restores, and recent transfer timing to set a per-pass restore budget.
+It can narrow DFlash verification when decode and restore traffic compete.
+An age-based bypass lets queued restores make progress, subject to the
+existing allocation checks. The `restore-budget` ablation uses the same
+admission policy with the inherited goodput-based width search.
+
+- **Individual work.** Restore-aware width coordination, budgeted admission,
+  the ablation, policy tests and telemetry, and a six-configuration evaluation
+  with reproducible analysis.
+- **Inherited team work.** Goodput-based width selection and narrow-width CUDA
+  graph support from the team checkout at `1ab63486f4`.
+- **Upstream SGLang.** DFlash block verification, HiCache and UnifiedRadixCache,
+  and the native serving benchmark. The repository retains the
+  [Apache 2.0 license](LICENSE) and the upstream documentation below.
+  [Upstream SGLang](https://github.com/sgl-project/sglang)
+
+## Results and limitations
+
+The evaluation covered 66 cells across shared-prefix, multi-turn, and
+generation-heavy workloads on one RTX 5090. Joint outperformed dynamic
+DFlash + HiCache in two of seven shared-prefix replay observations. On the
+final multi-turn turn at concurrency 64 and 24,576 GPU KV tokens, joint
+raised prompt cache reuse from 43.0% to 81.3% while throughput fell from
+279 to 261 output tokens/s. The results support a workload-specific reuse
+trade-off.
+
+Transfer timing varied at the same copy volume. Concurrent greedy equivalence
+remains unresolved, KV allocation retains conservative full-block
+reservations, and only one operating point had a same-seed repeat.
+
+## Project materials
+
+- [Experiment setup, controller details, and methodology](experiments/joint-dflash-hicache/README.md)
+- [Analysis scripts](experiments/joint-dflash-hicache/analysis/) and [findings with attribution](experiments/joint-dflash-hicache/analysis/findings.md)
+- [Figures in PDF and PNG](experiments/joint-dflash-hicache/analysis/figures/) and [comparison tables](experiments/joint-dflash-hicache/analysis/tables/)
+- [CPU reproduction instructions](experiments/joint-dflash-hicache/analysis/README.md)
+
+## SGLang: Fast inference for LLMs and multimodal models
 
 <p align="center" id="sglangtop">
 <img src="https://raw.githubusercontent.com/sgl-project/sglang/main/assets/logo.png" alt="SGLang" width="400">
@@ -19,8 +69,6 @@
 </p>
 
 SGLang is an open-source inference framework for large language, vision-language, and diffusion models, optimized for agentic workloads, large-scale serving, and RL rollouts. [SGLang Diffusion](https://docs.sglang.io/docs/sglang-diffusion) is its built-in image and video generation engine, included in this repository and the `sglang` Python package.
-
-This research branch includes the [Joint Prefix Cache Management for Speculative LLM Serving](experiments/joint-dflash-hicache/README.md) project, with its joint DFlash–HiCache controller, evaluation, and reproducible figures.
 
 👋 Get started below, or meet the community at [SGLang Events](https://www.sglang.io/events), including meetups, developer meetings, workshops, and office hours.
 
