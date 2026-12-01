@@ -1,0 +1,659 @@
+workload,phase,rounds,candidate,reference,metric,unit,observations,possible_observations,lower_count,equal_count,higher_count,min,max,mean_delta_pp,geomean_delta_pct
+generation,measure,all observed,dynamic,static,output_tokens_s,percent,2,2,1,0,1,-4.745881469219815,3.0105075916484703,,-0.94357617978168
+generation,measure,all observed,dynamic,static,requests_s,percent,2,2,1,0,1,-4.745881469219815,3.0105075916484703,,-0.94357617978168
+generation,measure,all observed,dynamic,static,median_ttft_ms,percent,2,2,1,0,1,-7.014721543014746,2.616897057562362,,-2.317551488052738
+generation,measure,all observed,dynamic,static,median_tpot_ms,percent,2,2,1,0,1,-4.011371589125245,9.677621280514547,,2.605089708473818
+generation,measure,all observed,dynamic,static,median_e2e_ms,percent,2,2,1,0,1,-5.516062936883692,12.226951455029766,,2.9739977764408287
+generation,measure,all observed,dynamic,static,p95_ttft_ms,percent,2,2,1,0,1,-0.5561519608161647,10.653696627111131,,4.899139140225484
+generation,measure,all observed,dynamic,static,p95_tpot_ms,percent,2,2,1,0,1,-7.754285696457675,3.4857396524215822,,-2.295772995903378
+generation,measure,all observed,dynamic,static,p95_e2e_ms,percent,2,2,1,0,1,-5.446011071937596,3.5831001959793385,,-1.0343730931541617
+generation,measure,all observed,dynamic,static,cache_hit_pct,percentage points,2,2,1,1,0,-0.01,0.0,-0.005,
+generation,measure,all observed,dynamic-hicache,dynamic,output_tokens_s,percent,2,2,2,0,0,-33.353086214726936,-20.551365052645288,,-27.23320589929784
+generation,measure,all observed,dynamic-hicache,dynamic,requests_s,percent,2,2,2,0,0,-33.353086214726936,-20.551365052645288,,-27.23320589929784
+generation,measure,all observed,dynamic-hicache,dynamic,median_ttft_ms,percent,2,2,0,0,2,25.263516565643187,71.06059442657913,,46.38186910844719
+generation,measure,all observed,dynamic-hicache,dynamic,median_tpot_ms,percent,2,2,0,0,2,14.500783947165186,23.36830808981494,,18.851874156528183
+generation,measure,all observed,dynamic-hicache,dynamic,median_e2e_ms,percent,2,2,0,0,2,13.734798184411655,41.3284189131313,,26.78311876116226
+generation,measure,all observed,dynamic-hicache,dynamic,p95_ttft_ms,percent,2,2,1,0,1,-4.125377909991301,35.27021254381344,,13.881431794973786
+generation,measure,all observed,dynamic-hicache,dynamic,p95_tpot_ms,percent,2,2,0,0,2,28.946749065341095,36.42734894633946,,32.63432108709028
+generation,measure,all observed,dynamic-hicache,dynamic,p95_e2e_ms,percent,2,2,0,0,2,29.498121883959662,43.25357790435342,,36.20231015577993
+generation,measure,all observed,dynamic-hicache,dynamic,cache_hit_pct,percentage points,2,2,0,2,0,0.0,0.0,0.0,
+generation,measure,all observed,dynamic-hicache,static-hicache,output_tokens_s,percent,2,2,2,0,0,-13.530231864440234,-2.2636984332305765,,-8.069399355243533
+generation,measure,all observed,dynamic-hicache,static-hicache,requests_s,percent,2,2,2,0,0,-13.530231864440234,-2.2636984332305765,,-8.069399355243533
+generation,measure,all observed,dynamic-hicache,static-hicache,median_ttft_ms,percent,2,2,1,0,1,-0.8040787704887253,0.6532236738805208,,-0.07808425049772305
+generation,measure,all observed,dynamic-hicache,static-hicache,median_tpot_ms,percent,2,2,0,0,2,2.7471267941256983,6.44734204659414,,4.580870861544639
+generation,measure,all observed,dynamic-hicache,static-hicache,median_e2e_ms,percent,2,2,0,0,2,5.427848963710047,8.158892175582855,,6.784640039518552
+generation,measure,all observed,dynamic-hicache,static-hicache,p95_ttft_ms,percent,2,2,1,0,1,-0.2773013148704151,10.338720080892006,,4.896496299588815
+generation,measure,all observed,dynamic-hicache,static-hicache,p95_tpot_ms,percent,2,2,0,0,2,0.5563914119561364,5.729049210218262,,3.1102887979501226
+generation,measure,all observed,dynamic-hicache,static-hicache,p95_e2e_ms,percent,2,2,0,0,2,6.186780588841367,6.648421230667534,,6.4173505842314515
+generation,measure,all observed,dynamic-hicache,static-hicache,cpu_backed_up_tokens,percent,2,2,1,0,1,-0.011194447554008224,0.002035478388306977,,-0.004579703381546452
+generation,measure,all observed,dynamic-hicache,static-hicache,d2h_bytes,percent,2,2,1,0,1,-0.011194447554008224,0.002035478388306977,,-0.004579703381546452
+generation,measure,all observed,dynamic-hicache,static-hicache,d2h_copy_batches,percent,2,2,1,0,1,-1.2820512820512775,1.546391752577314,,0.12218282440539241
+generation,measure,all observed,dynamic-hicache,static-hicache,d2h_gpu_stream_ms,percent,2,2,0,0,2,2.823684954714545,8.630978815687818,,5.687452150511008
+generation,measure,all observed,dynamic-hicache,static-hicache,d2h_active_gb_s,percent,2,2,2,0,0,-7.955532903652507,-2.7441629597003248,,-5.385721519510611
+generation,measure,all observed,dynamic-hicache,static-hicache,cache_hit_pct,percentage points,2,2,1,1,0,-0.01,0.0,-0.005,
+generation,measure,all observed,joint-hicache,dynamic-hicache,output_tokens_s,percent,2,2,1,0,1,-1.0526854846758749,3.277515213444371,,1.0892317716672206
+generation,measure,all observed,joint-hicache,dynamic-hicache,requests_s,percent,2,2,1,0,1,-1.0526854846758749,3.277515213444371,,1.0892317716672206
+generation,measure,all observed,joint-hicache,dynamic-hicache,median_ttft_ms,percent,2,2,1,0,1,-1.6198478441687092,0.2853537682528273,,-0.6718148624365483
+generation,measure,all observed,joint-hicache,dynamic-hicache,median_tpot_ms,percent,2,2,2,0,0,-1.3430112046829867,-0.6963274759292482,,-1.0201974767524713
+generation,measure,all observed,joint-hicache,dynamic-hicache,median_e2e_ms,percent,2,2,1,0,1,-0.178382076461725,0.6653094503430212,,0.2425760747741812
+generation,measure,all observed,joint-hicache,dynamic-hicache,p95_ttft_ms,percent,2,2,1,0,1,-0.20902236219877413,3.0780309541294404,,1.4211885253378131
+generation,measure,all observed,joint-hicache,dynamic-hicache,p95_tpot_ms,percent,2,2,1,0,1,-4.932730167735311,3.629833234583546,,-0.743739145660216
+generation,measure,all observed,joint-hicache,dynamic-hicache,p95_e2e_ms,percent,2,2,1,0,1,-4.091159236751951,1.854476402783467,,-1.1630395128494175
+generation,measure,all observed,joint-hicache,dynamic-hicache,cpu_backed_up_tokens,percent,2,2,1,1,0,-0.0030531554361390434,0.0,,-0.0015265893704485833
+generation,measure,all observed,joint-hicache,dynamic-hicache,d2h_bytes,percent,2,2,1,1,0,-0.0030531554361390434,0.0,,-0.0015265893704485833
+generation,measure,all observed,joint-hicache,dynamic-hicache,d2h_copy_batches,percent,2,2,0,1,1,0.0,1.298701298701288,,0.6472559480392936
+generation,measure,all observed,joint-hicache,dynamic-hicache,d2h_gpu_stream_ms,percent,2,2,1,0,1,-12.420659030406778,3.1418440351446364,,-4.957405722557551
+generation,measure,all observed,joint-hicache,dynamic-hicache,d2h_active_gb_s,percent,2,2,1,0,1,-3.046139095665268,14.178692985691587,,5.214376954736943
+generation,measure,all observed,joint-hicache,dynamic-hicache,cache_hit_pct,percentage points,2,2,0,2,0,0.0,0.0,0.0,
+generation,measure,all observed,joint-hicache,restore-budget-hicache,output_tokens_s,percent,2,2,2,0,0,-4.027848902607644,-0.7790342851465626,,-2.416960932674883
+generation,measure,all observed,joint-hicache,restore-budget-hicache,requests_s,percent,2,2,2,0,0,-4.027848902607644,-0.7790342851465626,,-2.416960932674883
+generation,measure,all observed,joint-hicache,restore-budget-hicache,median_ttft_ms,percent,2,2,1,0,1,-1.1441933098099155,3.8347793749630377,,1.3147120491880049
+generation,measure,all observed,joint-hicache,restore-budget-hicache,median_tpot_ms,percent,2,2,1,0,1,-1.2617318192534754,0.12691531259796385,,-0.5698324639539121
+generation,measure,all observed,joint-hicache,restore-budget-hicache,median_e2e_ms,percent,2,2,0,0,2,1.2214010457110902,1.4365762728694387,,1.328931542871703
+generation,measure,all observed,joint-hicache,restore-budget-hicache,p95_ttft_ms,percent,2,2,0,0,2,1.414133880816193,3.8662149542560753,,2.6328516073901076
+generation,measure,all observed,joint-hicache,restore-budget-hicache,p95_tpot_ms,percent,2,2,1,0,1,-0.30380611513882716,5.288600149091627,,2.454246834035434
+generation,measure,all observed,joint-hicache,restore-budget-hicache,p95_e2e_ms,percent,2,2,0,0,2,1.0596593743185556,5.777536196060851,,3.3916910463725802
+generation,measure,all observed,joint-hicache,restore-budget-hicache,cpu_backed_up_tokens,percent,2,2,1,1,0,-0.0030531554361390434,0.0,,-0.0015265893704485833
+generation,measure,all observed,joint-hicache,restore-budget-hicache,d2h_bytes,percent,2,2,1,1,0,-0.0030531554361390434,0.0,,-0.0015265893704485833
+generation,measure,all observed,joint-hicache,restore-budget-hicache,d2h_copy_batches,percent,2,2,0,1,1,0.0,1.298701298701288,,0.6472559480392936
+generation,measure,all observed,joint-hicache,restore-budget-hicache,d2h_gpu_stream_ms,percent,2,2,1,0,1,-8.101384283799561,6.998986379227579,,-0.8382194023947576
+generation,measure,all observed,joint-hicache,restore-budget-hicache,d2h_active_gb_s,percent,2,2,1,0,1,-6.541170730740986,8.812244956303307,,0.843765418472664
+generation,measure,all observed,joint-hicache,restore-budget-hicache,cache_hit_pct,percentage points,2,2,0,2,0,0.0,0.0,0.0,
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,output_tokens_s,percent,2,2,0,0,2,3.1000278559064176,4.088399532664155,,3.5930349555142183
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,requests_s,percent,2,2,0,0,2,3.1000278559064176,4.088399532664155,,3.5930349555142183
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,median_ttft_ms,percent,2,2,1,0,1,-5.253179379747374,1.4460931794759269,,-1.9607487120528955
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,median_tpot_ms,percent,2,2,1,0,1,-1.468063320129065,0.5726293905512048,,-0.45294604641522573
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,median_e2e_ms,percent,2,2,2,0,0,-1.3828924592149017,-0.7603439024318925,,-1.0721078881976598
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,p95_ttft_ms,percent,2,2,2,0,0,-1.6005227091152041,-0.758845405576547,,-1.1805801583759656
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,p95_tpot_ms,percent,2,2,2,0,0,-4.643029861242665,-1.5754477808226364,,-3.121379619212894
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,p95_e2e_ms,percent,2,2,2,0,0,-5.0968097883569925,-3.7087834849980905,,-4.4053158557771805
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,cpu_backed_up_tokens,percent,2,2,0,2,0,0.0,0.0,,0.0
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,d2h_bytes,percent,2,2,0,2,0,0.0,0.0,,0.0
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,d2h_copy_batches,percent,2,2,0,2,0,0.0,0.0,,0.0
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,d2h_gpu_stream_ms,percent,2,2,2,0,0,-4.7000433172420415,-3.6048400780287704,,-4.1540060044689024
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,d2h_active_gb_s,percent,2,2,0,0,2,3.7396484231643656,4.93184202894017,,4.33404238539441
+generation,measure,all observed,restore-budget-hicache,dynamic-hicache,cache_hit_pct,percentage points,2,2,0,2,0,0.0,0.0,0.0,
+generation,measure,all observed,static-hicache,static,output_tokens_s,percent,2,2,2,0,0,-22.569101049787587,-20.604246241588832,,-21.592828221243167
+generation,measure,all observed,static-hicache,static,requests_s,percent,2,2,2,0,0,-22.569101049787587,-20.604246241588832,,-21.592828221243167
+generation,measure,all observed,static-hicache,static,median_ttft_ms,percent,2,2,0,0,2,17.420785290235095,74.39786594170334,,43.101133370130775
+generation,measure,all observed,static-hicache,static,median_tpot_ms,percent,2,2,0,0,2,15.253390069381423,17.97545506192386,,16.606479840807697
+generation,measure,all observed,static-hicache,static,median_e2e_ms,percent,2,2,0,0,2,21.0696205988532,23.459709777173266,,22.258824720209436
+generation,measure,all observed,static-hicache,static,p95_ttft_ms,percent,2,2,0,0,2,6.383817193755115,21.913598876017826,,13.884301008782906
+generation,measure,all observed,static-hicache,static,p95_tpot_ms,percent,2,2,0,0,2,25.152047297884337,26.210817201904547,,25.680317329156168
+generation,measure,all observed,static-hicache,static,p95_e2e_ms,percent,2,2,0,0,2,26.322851676199388,27.007948760694234,,26.664937030717017
+generation,measure,all observed,static-hicache,static,cache_hit_pct,percentage points,2,2,0,2,0,0.0,0.0,0.0,
+multiturn,all turns,all observed,dynamic,static,output_tokens_s,percent,8,8,5,0,3,-46.433472832129155,62.33567811559464,,-3.464145693738474
+multiturn,all turns,all observed,dynamic,static,requests_s,percent,8,8,5,0,3,-46.433472832129155,62.33567811559464,,-3.464145693738474
+multiturn,all turns,all observed,dynamic,static,median_ttft_ms,percent,8,8,5,0,3,-72.69023027124878,15.981599772204858,,-13.597612637698608
+multiturn,all turns,all observed,dynamic,static,median_tpot_ms,percent,8,8,1,0,7,-2.647050974504783,34.668389761851245,,6.008404175824511
+multiturn,all turns,all observed,dynamic,static,median_e2e_ms,percent,8,8,3,0,5,-57.81675845890955,36.071254315552046,,-6.263459562246387
+multiturn,all turns,all observed,dynamic,static,p95_ttft_ms,percent,8,8,3,0,5,-53.24531702959029,2.2705491657272425,,-8.737398932276674
+multiturn,all turns,all observed,dynamic,static,p95_tpot_ms,percent,8,8,1,0,7,-0.24032776654816512,117.02827680261323,,12.12230726045953
+multiturn,all turns,all observed,dynamic,static,p95_e2e_ms,percent,8,8,3,0,5,-43.23599363626616,94.19077319280899,,2.5785467706306298
+multiturn,all turns,all observed,dynamic,static,cache_hit_pct,percentage points,8,8,0,7,1,0.0,1.22,0.1525,
+multiturn,all turns,all observed,dynamic-hicache,dynamic,output_tokens_s,percent,8,8,7,0,1,-45.76405305898534,85.07855733564035,,-14.949316641928645
+multiturn,all turns,all observed,dynamic-hicache,dynamic,requests_s,percent,8,8,7,0,1,-45.76405305898534,85.07855733564035,,-14.949316641928645
+multiturn,all turns,all observed,dynamic-hicache,dynamic,median_ttft_ms,percent,8,8,2,0,6,-36.550060091681566,105.59842471198051,,10.941085630838309
+multiturn,all turns,all observed,dynamic-hicache,dynamic,median_tpot_ms,percent,8,8,1,0,7,-23.689364042628004,109.34163591897348,,22.575089008815198
+multiturn,all turns,all observed,dynamic-hicache,dynamic,median_e2e_ms,percent,8,8,1,0,7,-26.758082026079787,107.03035487966086,,23.35163037911494
+multiturn,all turns,all observed,dynamic-hicache,dynamic,p95_ttft_ms,percent,8,8,1,0,7,-21.668672329774942,104.04843302057571,,25.154015932396987
+multiturn,all turns,all observed,dynamic-hicache,dynamic,p95_tpot_ms,percent,8,8,2,0,6,-54.39620189307153,73.28321617178406,,11.84672864852292
+multiturn,all turns,all observed,dynamic-hicache,dynamic,p95_e2e_ms,percent,8,8,1,0,7,-49.28310854375281,96.31853939635633,,16.316474627300703
+multiturn,all turns,all observed,dynamic-hicache,dynamic,cache_hit_pct,percentage points,8,8,0,2,6,0.0,77.78,45.1375,
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,output_tokens_s,percent,8,8,7,0,1,-10.507718623397333,4.113567057974388,,-3.7830671606825073
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,requests_s,percent,8,8,7,0,1,-10.507718623397333,4.113567057974388,,-3.7830671606825073
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,median_ttft_ms,percent,8,8,5,0,3,-6.207635156508728,12.517772375811752,,1.642456844860618
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,median_tpot_ms,percent,8,8,3,0,5,-6.02236948103374,10.160297464087552,,1.5776877537329703
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,median_e2e_ms,percent,8,8,5,0,3,-8.857781479158932,12.0554012639142,,0.4746190974948217
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,p95_ttft_ms,percent,8,8,4,0,4,-8.790022902977201,70.14019476126391,,5.62755756534008
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,p95_tpot_ms,percent,8,8,2,0,6,-7.595806128841942,31.98707069935358,,4.6585287328293035
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,p95_e2e_ms,percent,8,8,1,0,7,-0.7816064116501598,30.50859888307098,,7.282389336096751
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,host_cached_tokens,percent,6,8,2,4,0,-4.113924050632911,0.0,,-0.9611181227623611
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,cpu_restored_tokens,percent,6,8,2,4,0,-4.113924050632911,0.0,,-0.9611181227623611
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,h2d_bytes,percent,6,8,2,4,0,-4.113924050632911,0.0,,-0.9611181227623611
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,h2d_copy_batches,percent,6,8,1,4,1,-4.761904761904767,2.3255813953488413,,-0.4290875432450436
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,h2d_gpu_stream_ms,percent,6,8,3,0,3,-15.179893692587775,24.724513033099104,,1.404379011806789
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,cpu_backed_up_tokens,percent,8,8,1,4,3,-0.016291288233616363,2.8793774319066046,,0.4506481166643539
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,d2h_bytes,percent,8,8,1,4,3,-0.016291288233616363,2.8793774319066046,,0.4506481166643539
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,d2h_copy_batches,percent,8,8,3,3,2,-10.185185185185187,3.0612244897959107,,-1.041271588567494
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,d2h_gpu_stream_ms,percent,8,8,3,0,5,-16.466037119875455,23.37330459235205,,0.6979968596129815
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,h2d_active_gb_s,percent,6,8,4,0,2,-19.82329891040566,17.89657470785464,,-2.3327366703697727
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,h2d_active_mean_ms,percent,6,8,3,0,3,-15.179893692587775,21.88986500961958,,1.841367634195512
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,h2d_ms_per_1k_tokens,percent,6,8,2,0,4,-15.179893692587765,24.724513033099104,,2.3884529891010864
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,d2h_active_gb_s,percent,8,8,5,0,3,-18.93858537198698,19.71178734032415,,-0.24563422378051092
+multiturn,all turns,all observed,dynamic-hicache,static-hicache,cache_hit_pct,percentage points,8,8,2,6,0,-1.8500000000000014,0.0,-0.3025000000000002,
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,output_tokens_s,percent,8,8,6,0,2,-14.646567550477496,8.254146443726995,,-6.444853100698045
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,requests_s,percent,8,8,6,0,2,-14.646567550477496,8.254146443726995,,-6.444853100698045
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,median_ttft_ms,percent,8,8,2,0,6,-9.371133582869662,36.7001437581453,,7.0524544346611595
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,median_tpot_ms,percent,8,8,1,0,7,-1.0591981573445874,30.11361652812765,,10.640452512175248
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,median_e2e_ms,percent,8,8,2,0,6,-11.986599380741115,33.92876112299441,,8.653219809107027
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,p95_ttft_ms,percent,8,8,2,0,6,-29.31353335456851,50.38445708829431,,8.619208180914173
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,p95_tpot_ms,percent,8,8,3,0,5,-1.6857062570181047,37.77942930132334,,12.67951277506707
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,p95_e2e_ms,percent,8,8,2,0,6,-9.873758021540935,25.399162186089907,,7.715206158796595
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,host_cached_tokens,percent,6,8,3,2,1,-11.475409836065575,88.77887788778878,,7.222122070703452
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,cpu_restored_tokens,percent,6,8,3,2,1,-11.475409836065575,88.77887788778878,,7.222122070703452
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,h2d_bytes,percent,6,8,3,2,1,-11.475409836065575,88.77887788778878,,7.222122070703452
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,h2d_copy_batches,percent,6,8,2,0,4,-14.28571428571429,154.99999999999997,,21.90671926870278
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,h2d_gpu_stream_ms,percent,6,8,2,0,4,-9.55680403210718,80.1070878626267,,18.47112170256935
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,cpu_backed_up_tokens,percent,8,8,4,1,3,-57.88031601949908,3.664377372130856,,-9.842895273377483
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,d2h_bytes,percent,8,8,4,1,3,-57.88031601949908,3.664377372130856,,-9.842895273377483
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,d2h_copy_batches,percent,8,8,2,1,5,-5.940594059405946,8.910891089108919,,1.74860980953917
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,d2h_gpu_stream_ms,percent,8,8,4,0,4,-52.04611332417435,28.962129981882857,,-4.8060434054316925
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,h2d_active_gb_s,percent,6,8,3,0,3,-35.45379294921902,10.566636804276385,,-9.49514064710838
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,h2d_active_mean_ms,percent,6,8,3,0,3,-29.369769465636576,43.28630714159512,,-2.818218377742421
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,h2d_ms_per_1k_tokens,percent,6,8,3,0,3,-9.556804032107191,54.927771234220124,,10.491304792912203
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,d2h_active_gb_s,percent,8,8,5,0,3,-22.464174523974535,24.140115751613635,,-5.291146673730318
+multiturn,all turns,all observed,joint-hicache,dynamic-hicache,cache_hit_pct,percentage points,8,8,1,6,1,-2.6999999999999957,38.21,4.438750000000001,
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,output_tokens_s,percent,8,8,4,0,4,-14.525009325451766,11.362750963789136,,-2.361602576882693
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,requests_s,percent,8,8,4,0,4,-14.525009325451766,11.362750963789136,,-2.361602576882693
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,median_ttft_ms,percent,8,8,3,0,5,-30.953316369262595,13.528533191407078,,-2.4577834579546654
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,median_tpot_ms,percent,8,8,3,0,5,-11.001977870635638,29.53844338274365,,4.601833055179494
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,median_e2e_ms,percent,8,8,4,0,4,-15.726799063421659,19.90285890404453,,1.6461194984165983
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,p95_ttft_ms,percent,8,8,3,0,5,-28.66393622805168,40.615300765086374,,7.007651897130729
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,p95_tpot_ms,percent,8,8,6,0,2,-14.162181043176803,25.116407773721726,,-1.2024704265022446
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,p95_e2e_ms,percent,8,8,4,0,4,-13.253473990061593,17.16591952888522,,1.112958874174641
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,host_cached_tokens,percent,6,8,3,2,1,-7.258064516129037,70.23809523809523,,7.244331836676188
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,cpu_restored_tokens,percent,6,8,3,2,1,-7.258064516129037,70.23809523809523,,7.244331836676188
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,h2d_bytes,percent,6,8,3,2,1,-7.258064516129037,70.23809523809523,,7.244331836676188
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,h2d_copy_batches,percent,6,8,3,1,2,-14.28571428571429,104.0,,11.238364001032064
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,h2d_gpu_stream_ms,percent,6,8,2,0,4,-24.25805169247546,65.5607266434014,,7.057925984836144
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,cpu_backed_up_tokens,percent,8,8,2,1,5,-54.66027322898761,3.461804407299396,,-9.02622624101923
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,d2h_bytes,percent,8,8,2,1,5,-54.66027322898761,3.461804407299396,,-9.02622624101923
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,d2h_copy_batches,percent,8,8,3,2,3,-9.80392156862745,14.130434782608692,,1.0474594399771053
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,d2h_gpu_stream_ms,percent,8,8,6,0,2,-49.30236859525148,27.253007610305247,,-11.242566388967601
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,h2d_active_gb_s,percent,6,8,3,0,3,-15.676096980196519,29.582286092840924,,0.17411681585017824
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,h2d_active_mean_ms,percent,6,8,3,0,3,-34.8266956423626,25.77537962988652,,-3.75809016407066
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,h2d_ms_per_1k_tokens,percent,6,8,3,0,3,-22.828958328182537,18.590336095466277,,-0.173814176141196
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,d2h_active_gb_s,percent,8,8,3,0,5,-21.40999726433792,24.107850735907242,,2.4970755212021967
+multiturn,all turns,all observed,joint-hicache,restore-budget-hicache,cache_hit_pct,percentage points,8,8,1,6,1,-2.559999999999995,33.52,3.870000000000001,
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,output_tokens_s,percent,8,8,4,0,4,-22.921104041843687,4.63710987235173,,-4.182013051812527
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,requests_s,percent,8,8,4,0,4,-22.921104041843687,4.63710987235173,,-4.182013051812527
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,median_ttft_ms,percent,8,8,2,0,6,-1.9700030693986514,56.77200445759141,,9.749868548985097
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,median_tpot_ms,percent,8,8,4,0,4,-6.128154057904956,27.931766101975676,,5.7729575865178795
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,median_e2e_ms,percent,8,8,3,0,5,-9.474285678531047,31.120534982943404,,6.89362303771921
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,p95_ttft_ms,percent,8,8,4,0,4,-36.169974698762964,41.593203763575204,,1.5060196679511195
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,p95_tpot_ms,percent,8,8,2,0,6,-7.601359533969109,48.98757345566569,,14.050941619185098
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,p95_e2e_ms,percent,8,8,3,0,5,-3.5782746419329214,39.51661440295011,,6.52957579140554
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,host_cached_tokens,percent,6,8,3,1,2,-9.836065573770492,10.8910891089109,,-0.020709500998683517
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,cpu_restored_tokens,percent,6,8,3,1,2,-9.836065573770492,10.8910891089109,,-0.020709500998683517
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,h2d_bytes,percent,6,8,3,1,2,-9.836065573770492,10.8910891089109,,-0.020709500998683517
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,h2d_copy_batches,percent,6,8,1,2,3,-11.904761904761907,34.375,,9.590535930186572
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,h2d_gpu_stream_ms,percent,6,8,2,0,4,-7.848850844947597,38.34142962468894,,10.66076669498508
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,cpu_backed_up_tokens,percent,8,8,5,2,1,-7.102033955286602,0.19579492740526838,,-0.8976972138386552
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,d2h_bytes,percent,8,8,5,2,1,-7.102033955286602,0.19579492740526838,,-0.8976972138386552
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,d2h_copy_batches,percent,8,8,3,1,4,-10.679611650485432,15.909090909090917,,0.6938822345935014
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,d2h_gpu_stream_ms,percent,8,8,3,0,5,-5.411978139605722,26.57092967706227,,7.2518128585636
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,h2d_active_gb_s,percent,6,8,3,0,3,-26.351207494933192,6.821782367977058,,-9.652450922760348
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,h2d_active_mean_ms,percent,6,8,4,0,2,-21.287560096726065,57.03621741180906,,0.9765722520786557
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,h2d_ms_per_1k_tokens,percent,6,8,3,0,3,-6.3861341916928165,35.77955129830581,,10.683688734608943
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,d2h_active_gb_s,percent,8,8,6,0,2,-21.002572783111273,0.8228166418722926,,-7.598482352134484
+multiturn,all turns,all observed,restore-budget-hicache,dynamic-hicache,cache_hit_pct,percentage points,8,8,1,6,1,-0.14000000000000057,4.689999999999998,0.5687499999999996,
+multiturn,all turns,all observed,static-hicache,static,output_tokens_s,percent,8,8,7,0,1,-46.773672371519304,52.9828109826354,,-14.667406920835713
+multiturn,all turns,all observed,static-hicache,static,requests_s,percent,8,8,7,0,1,-46.773672371519304,52.9828109826354,,-14.667406920835713
+multiturn,all turns,all observed,static-hicache,static,median_ttft_ms,percent,8,8,4,0,4,-71.11148898391018,108.77023518637614,,-5.693201909703582
+multiturn,all turns,all observed,static-hicache,static,median_tpot_ms,percent,8,8,0,0,8,3.5349768030864537,92.7485557029867,,27.92169092327679
+multiturn,all turns,all observed,static-hicache,static,median_e2e_ms,percent,8,8,1,0,7,-49.90123850020014,101.24793984676508,,15.079362260384421
+multiturn,all turns,all observed,static-hicache,static,p95_ttft_ms,percent,8,8,3,0,5,-43.54823136627611,97.16892074627643,,8.13353343890757
+multiturn,all turns,all observed,static-hicache,static,p95_tpot_ms,percent,8,8,1,0,7,-4.2528906227170875,65.00925128562545,,19.82313746852069
+multiturn,all turns,all observed,static-hicache,static,p95_e2e_ms,percent,8,8,3,0,5,-36.27334057658002,95.9604767592349,,11.216528701387517
+multiturn,all turns,all observed,static-hicache,static,cache_hit_pct,percentage points,8,8,0,2,6,0.0,77.78,45.5925,
+shared,population,all observed,dynamic,static,output_tokens_s,percent,7,7,5,0,2,-8.77062675678375,3.198700516387243,,-1.6719866164231267
+shared,population,all observed,dynamic,static,requests_s,percent,7,7,5,0,2,-8.77062675678375,3.198700516387243,,-1.6719866164231267
+shared,population,all observed,dynamic,static,median_ttft_ms,percent,7,7,4,0,3,-13.176603701965261,2.511178895061783,,-1.6877651890028655
+shared,population,all observed,dynamic,static,median_tpot_ms,percent,7,7,2,0,5,-2.141985173269434,9.14418990440753,,1.7652416825429063
+shared,population,all observed,dynamic,static,median_e2e_ms,percent,7,7,3,0,4,-10.032877398233374,8.721413292119372,,0.5733639764468279
+shared,population,all observed,dynamic,static,p95_ttft_ms,percent,7,7,1,0,6,-0.7735149045799639,26.42249645199348,,6.254631760753382
+shared,population,all observed,dynamic,static,p95_tpot_ms,percent,7,7,2,0,5,-13.180027302608178,13.7546029868431,,0.202927533998154
+shared,population,all observed,dynamic,static,p95_e2e_ms,percent,7,7,3,0,4,-9.616601247932689,7.286967811841594,,1.1137265121762718
+shared,population,all observed,dynamic,static,cache_hit_pct,percentage points,7,7,0,4,3,0.0,0.0400000000000027,0.0171428571428583,
+shared,population,first only,dynamic,static,output_tokens_s,percent,6,6,4,0,2,-8.77062675678375,3.198700516387243,,-1.431627500353505
+shared,population,first only,dynamic,static,requests_s,percent,6,6,4,0,2,-8.77062675678375,3.198700516387243,,-1.431627500353505
+shared,population,first only,dynamic,static,median_ttft_ms,percent,6,6,3,0,3,-13.176603701965261,2.511178895061783,,-1.9372353861567881
+shared,population,first only,dynamic,static,median_tpot_ms,percent,6,6,2,0,4,-2.141985173269434,9.14418990440753,,1.7998948738825904
+shared,population,first only,dynamic,static,median_e2e_ms,percent,6,6,3,0,3,-10.032877398233374,8.721413292119372,,0.10503139199278255
+shared,population,first only,dynamic,static,p95_ttft_ms,percent,6,6,1,0,5,-0.7735149045799639,26.42249645199348,,5.905180534429344
+shared,population,first only,dynamic,static,p95_tpot_ms,percent,6,6,2,0,4,-13.180027302608178,13.7546029868431,,-0.13826754680623665
+shared,population,first only,dynamic,static,p95_e2e_ms,percent,6,6,3,0,3,-9.616601247932689,7.286967811841594,,0.32091083201564174
+shared,population,first only,dynamic,static,cache_hit_pct,percentage points,6,6,0,4,2,0.0,0.0400000000000027,0.013333333333334233,
+shared,population,all observed,dynamic-hicache,dynamic,output_tokens_s,percent,7,7,7,0,0,-50.81047477066245,-4.951812481684148,,-19.41033562693837
+shared,population,all observed,dynamic-hicache,dynamic,requests_s,percent,7,7,7,0,0,-50.81047477066245,-4.951812481684148,,-19.41033562693837
+shared,population,all observed,dynamic-hicache,dynamic,median_ttft_ms,percent,7,7,1,0,6,-13.332996310384237,31.63443433857074,,10.034785311320382
+shared,population,all observed,dynamic-hicache,dynamic,median_tpot_ms,percent,7,7,0,0,7,4.0757985385626805,27.03257581301921,,11.374152223620616
+shared,population,all observed,dynamic-hicache,dynamic,median_e2e_ms,percent,7,7,1,0,6,-8.413585146552126,33.10316982813808,,12.768584193643706
+shared,population,all observed,dynamic-hicache,dynamic,p95_ttft_ms,percent,7,7,0,0,7,3.821288075589835,167.60635979069417,,28.090253647805262
+shared,population,all observed,dynamic-hicache,dynamic,p95_tpot_ms,percent,7,7,1,0,6,-7.67267319112176,271.8079402065668,,32.675027149137236
+shared,population,all observed,dynamic-hicache,dynamic,p95_e2e_ms,percent,7,7,1,0,6,-5.300370630168261,150.19158390766404,,28.498888617457553
+shared,population,all observed,dynamic-hicache,dynamic,cache_hit_pct,percentage points,7,7,0,3,4,0.0,81.61,39.271428571428565,
+shared,population,first only,dynamic-hicache,dynamic,output_tokens_s,percent,6,6,6,0,0,-50.81047477066245,-4.951812481684148,,-20.580505783167126
+shared,population,first only,dynamic-hicache,dynamic,requests_s,percent,6,6,6,0,0,-50.81047477066245,-4.951812481684148,,-20.580505783167126
+shared,population,first only,dynamic-hicache,dynamic,median_ttft_ms,percent,6,6,0,0,6,6.395314137899022,31.63443433857074,,14.50102386937795
+shared,population,first only,dynamic-hicache,dynamic,median_tpot_ms,percent,6,6,0,0,6,4.0757985385626805,27.03257581301921,,12.489995967836421
+shared,population,first only,dynamic-hicache,dynamic,median_e2e_ms,percent,6,6,0,0,6,5.431255916951505,33.10316982813808,,16.747513425551052
+shared,population,first only,dynamic-hicache,dynamic,p95_ttft_ms,percent,6,6,0,0,6,3.821288075589835,167.60635979069417,,27.061058557224626
+shared,population,first only,dynamic-hicache,dynamic,p95_tpot_ms,percent,6,6,1,0,5,-7.67267319112176,271.8079402065668,,33.90829403163558
+shared,population,first only,dynamic-hicache,dynamic,p95_e2e_ms,percent,6,6,1,0,5,-5.300370630168261,150.19158390766404,,27.69566002890036
+shared,population,first only,dynamic-hicache,dynamic,cache_hit_pct,percentage points,6,6,0,3,3,0.0,81.61,35.07833333333333,
+shared,population,all observed,dynamic-hicache,static-hicache,output_tokens_s,percent,7,7,5,0,2,-31.40552191932956,4.265109960881097,,-10.840129659052955
+shared,population,all observed,dynamic-hicache,static-hicache,requests_s,percent,7,7,5,0,2,-31.40552191932956,4.265109960881097,,-10.840129659052955
+shared,population,all observed,dynamic-hicache,static-hicache,median_ttft_ms,percent,7,7,3,0,4,-4.4251976482789,59.7847905707263,,8.221484392609568
+shared,population,all observed,dynamic-hicache,static-hicache,median_tpot_ms,percent,7,7,4,0,3,-7.295383857939031,21.753704740335422,,2.016440196079916
+shared,population,all observed,dynamic-hicache,static-hicache,median_e2e_ms,percent,7,7,4,0,3,-3.4426948499870047,29.41419370957572,,6.136226245093934
+shared,population,all observed,dynamic-hicache,static-hicache,p95_ttft_ms,percent,7,7,2,0,5,-29.61248969174032,66.57401809637298,,6.8412131756408145
+shared,population,all observed,dynamic-hicache,static-hicache,p95_tpot_ms,percent,7,7,3,0,4,-16.888318800525603,146.29765490380805,,14.480581588197317
+shared,population,all observed,dynamic-hicache,static-hicache,p95_e2e_ms,percent,7,7,3,0,4,-13.658226437318522,55.52773950219026,,9.184199962899942
+shared,population,all observed,dynamic-hicache,static-hicache,host_cached_tokens,percent,4,7,0,0,4,0.07007708479327412,0.9009009009008917,,0.277139479663302
+shared,population,all observed,dynamic-hicache,static-hicache,cpu_restored_tokens,percent,4,7,0,0,4,0.07007708479327412,0.9009009009008917,,0.277139479663302
+shared,population,all observed,dynamic-hicache,static-hicache,h2d_bytes,percent,4,7,0,0,4,0.07007708479327412,0.9009009009008917,,0.277139479663302
+shared,population,all observed,dynamic-hicache,static-hicache,h2d_copy_batches,percent,4,7,0,4,0,0.0,0.0,,0.0
+shared,population,all observed,dynamic-hicache,static-hicache,h2d_gpu_stream_ms,percent,4,7,2,0,2,-7.085667846720312,11.83512285540511,,2.4070519681785862
+shared,population,all observed,dynamic-hicache,static-hicache,cpu_backed_up_tokens,percent,7,7,1,0,6,-0.004580572266166261,0.01068947087119465,,0.002617777251212594
+shared,population,all observed,dynamic-hicache,static-hicache,d2h_bytes,percent,7,7,1,0,6,-0.004580572266166261,0.01068947087119465,,0.002617777251212594
+shared,population,all observed,dynamic-hicache,static-hicache,d2h_copy_batches,percent,7,7,2,0,5,-1.8433179723502335,5.147058823529416,,1.0004285432889226
+shared,population,all observed,dynamic-hicache,static-hicache,d2h_gpu_stream_ms,percent,7,7,4,0,3,-12.262319791164378,75.23444864225226,,3.6345549583615133
+shared,population,all observed,dynamic-hicache,static-hicache,h2d_active_gb_s,percent,4,7,2,0,2,-10.519991814935647,8.595626274798885,,-2.079849431831249
+shared,population,all observed,dynamic-hicache,static-hicache,h2d_active_mean_ms,percent,4,7,2,0,2,-7.085667846720312,11.83512285540511,,2.4070519681785862
+shared,population,all observed,dynamic-hicache,static-hicache,h2d_ms_per_1k_tokens,percent,4,7,2,0,2,-7.915260098088861,11.756806943041397,,2.1240259739830902
+shared,population,all observed,dynamic-hicache,static-hicache,d2h_active_gb_s,percent,7,7,3,0,4,-42.93272367650328,13.983077773462881,,-3.5045619509530668
+shared,population,all observed,dynamic-hicache,static-hicache,cache_hit_pct,percentage points,7,7,0,7,0,0.0,0.0,0.0,
+shared,population,first only,dynamic-hicache,static-hicache,output_tokens_s,percent,6,6,4,0,2,-31.40552191932956,4.265109960881097,,-11.082685668259607
+shared,population,first only,dynamic-hicache,static-hicache,requests_s,percent,6,6,4,0,2,-31.40552191932956,4.265109960881097,,-11.082685668259607
+shared,population,first only,dynamic-hicache,static-hicache,median_ttft_ms,percent,6,6,2,0,4,-4.4251976482789,59.7847905707263,,10.348991192663437
+shared,population,first only,dynamic-hicache,static-hicache,median_tpot_ms,percent,6,6,4,0,2,-7.295383857939031,21.753704740335422,,1.3267705176855937
+shared,population,first only,dynamic-hicache,static-hicache,median_e2e_ms,percent,6,6,3,0,3,-3.4426948499870047,29.41419370957572,,7.250168932029322
+shared,population,first only,dynamic-hicache,static-hicache,p95_ttft_ms,percent,6,6,2,0,4,-29.61248969174032,66.57401809637298,,4.491773192559867
+shared,population,first only,dynamic-hicache,static-hicache,p95_tpot_ms,percent,6,6,3,0,3,-16.888318800525603,146.29765490380805,,14.040281258027454
+shared,population,first only,dynamic-hicache,static-hicache,p95_e2e_ms,percent,6,6,3,0,3,-13.658226437318522,55.52773950219026,,7.6170423303382195
+shared,population,first only,dynamic-hicache,static-hicache,host_cached_tokens,percent,3,6,0,0,3,0.07007708479327412,0.9009009009008917,,0.34625544490263227
+shared,population,first only,dynamic-hicache,static-hicache,cpu_restored_tokens,percent,3,6,0,0,3,0.07007708479327412,0.9009009009008917,,0.34625544490263227
+shared,population,first only,dynamic-hicache,static-hicache,h2d_bytes,percent,3,6,0,0,3,0.07007708479327412,0.9009009009008917,,0.34625544490263227
+shared,population,first only,dynamic-hicache,static-hicache,h2d_copy_batches,percent,3,6,0,3,0,0.0,0.0,,0.0
+shared,population,first only,dynamic-hicache,static-hicache,h2d_gpu_stream_ms,percent,3,6,2,0,1,-7.085667846720312,11.83512285540511,,-0.17338866762092175
+shared,population,first only,dynamic-hicache,static-hicache,cpu_backed_up_tokens,percent,6,6,1,0,5,-0.004580572266166261,0.01068947087119465,,0.0027995789505963486
+shared,population,first only,dynamic-hicache,static-hicache,d2h_bytes,percent,6,6,1,0,5,-0.004580572266166261,0.01068947087119465,,0.0027995789505963486
+shared,population,first only,dynamic-hicache,static-hicache,d2h_copy_batches,percent,6,6,2,0,4,-1.8433179723502335,5.147058823529416,,0.9996624665699061
+shared,population,first only,dynamic-hicache,static-hicache,d2h_gpu_stream_ms,percent,6,6,4,0,2,-12.262319791164378,75.23444864225226,,3.6036916919301554
+shared,population,first only,dynamic-hicache,static-hicache,h2d_active_gb_s,percent,3,6,1,0,2,-10.519991814935647,8.595626274798885,,0.5205466814789173
+shared,population,first only,dynamic-hicache,static-hicache,h2d_active_mean_ms,percent,3,6,2,0,1,-7.085667846720312,11.83512285540511,,-0.17338866762092175
+shared,population,first only,dynamic-hicache,static-hicache,h2d_ms_per_1k_tokens,percent,3,6,2,0,1,-7.915260098088861,11.756806943041397,,-0.5178510251524604
+shared,population,first only,dynamic-hicache,static-hicache,d2h_active_gb_s,percent,6,6,2,0,4,-42.93272367650328,13.983077773462881,,-3.4756407365163833
+shared,population,first only,dynamic-hicache,static-hicache,cache_hit_pct,percentage points,6,6,0,6,0,0.0,0.0,0.0,
+shared,population,all observed,joint-hicache,dynamic-hicache,output_tokens_s,percent,7,7,2,0,5,-13.863662396408749,86.46422059658883,,11.843221623752797
+shared,population,all observed,joint-hicache,dynamic-hicache,requests_s,percent,7,7,2,0,5,-13.863662396408749,86.46422059658883,,11.843221623752797
+shared,population,all observed,joint-hicache,dynamic-hicache,median_ttft_ms,percent,7,7,5,0,2,-27.48104684363667,13.31381248847865,,-8.248272010024182
+shared,population,all observed,joint-hicache,dynamic-hicache,median_tpot_ms,percent,7,7,2,0,5,-15.61449586876934,43.12963347839658,,11.27374791316833
+shared,population,all observed,joint-hicache,dynamic-hicache,median_e2e_ms,percent,7,7,4,0,3,-24.01447260283972,18.93808865797415,,-4.061187399787903
+shared,population,all observed,joint-hicache,dynamic-hicache,p95_ttft_ms,percent,7,7,5,0,2,-58.31520256473344,21.824159998899884,,-14.512158016293675
+shared,population,all observed,joint-hicache,dynamic-hicache,p95_tpot_ms,percent,7,7,5,0,2,-63.10796915105226,23.453087657155216,,-11.56027804878611
+shared,population,all observed,joint-hicache,dynamic-hicache,p95_e2e_ms,percent,7,7,6,0,1,-53.795161048471854,16.300383560593712,,-13.313185472629662
+shared,population,all observed,joint-hicache,dynamic-hicache,host_cached_tokens,percent,4,7,4,0,0,-56.30252100840336,-0.8928571428571397,,-41.03815186158246
+shared,population,all observed,joint-hicache,dynamic-hicache,cpu_restored_tokens,percent,4,7,4,0,0,-56.30252100840336,-0.8928571428571397,,-41.03815186158246
+shared,population,all observed,joint-hicache,dynamic-hicache,h2d_bytes,percent,4,7,4,0,0,-56.30252100840336,-0.8928571428571397,,-41.03815186158246
+shared,population,all observed,joint-hicache,dynamic-hicache,h2d_copy_batches,percent,4,7,4,0,0,-48.0,-2.752293577981646,,-33.13868532971976
+shared,population,all observed,joint-hicache,dynamic-hicache,h2d_gpu_stream_ms,percent,4,7,4,0,0,-58.74619497176714,-2.777356258256969,,-36.42341140264883
+shared,population,all observed,joint-hicache,dynamic-hicache,cpu_backed_up_tokens,percent,7,7,5,1,1,-0.010688654756452198,0.006107989249937162,,-0.003708424902737484
+shared,population,all observed,joint-hicache,dynamic-hicache,d2h_bytes,percent,7,7,5,1,1,-0.010688654756452198,0.006107989249937162,,-0.003708424902737484
+shared,population,all observed,joint-hicache,dynamic-hicache,d2h_copy_batches,percent,7,7,5,1,1,-17.910447761194025,0.9389671361502261,,-6.796327353648368
+shared,population,all observed,joint-hicache,dynamic-hicache,d2h_gpu_stream_ms,percent,7,7,5,0,2,-33.06150024866764,8.388098913557185,,-8.617162086121288
+shared,population,all observed,joint-hicache,dynamic-hicache,h2d_active_gb_s,percent,4,7,2,0,2,-22.547623982447153,5.923511689870531,,-7.258553125837142
+shared,population,all observed,joint-hicache,dynamic-hicache,h2d_active_mean_ms,percent,4,7,3,0,1,-20.665759561090645,8.497140780205136,,-4.9127452685119195
+shared,population,all observed,joint-hicache,dynamic-hicache,h2d_ms_per_1k_tokens,percent,4,7,2,0,2,-5.592253877697873,29.11159752844408,,7.826655039883046
+shared,population,all observed,joint-hicache,dynamic-hicache,d2h_active_gb_s,percent,7,7,2,0,5,-7.740357014931599,49.399984105947034,,9.42567976422013
+shared,population,all observed,joint-hicache,dynamic-hicache,cache_hit_pct,percentage points,7,7,0,7,0,0.0,0.0,0.0,
+shared,population,first only,joint-hicache,dynamic-hicache,output_tokens_s,percent,6,6,2,0,4,-13.863662396408749,86.46422059658883,,11.641765741016386
+shared,population,first only,joint-hicache,dynamic-hicache,requests_s,percent,6,6,2,0,4,-13.863662396408749,86.46422059658883,,11.641765741016386
+shared,population,first only,joint-hicache,dynamic-hicache,median_ttft_ms,percent,6,6,5,0,1,-27.48104684363667,13.31381248847865,,-9.582930834539315
+shared,population,first only,joint-hicache,dynamic-hicache,median_tpot_ms,percent,6,6,2,0,4,-15.61449586876934,43.12963347839658,,8.686861746763142
+shared,population,first only,joint-hicache,dynamic-hicache,median_e2e_ms,percent,6,6,4,0,2,-24.01447260283972,18.93808865797415,,-5.171531572927046
+shared,population,first only,joint-hicache,dynamic-hicache,p95_ttft_ms,percent,6,6,4,0,2,-58.31520256473344,21.824159998899884,,-13.124367629386057
+shared,population,first only,joint-hicache,dynamic-hicache,p95_tpot_ms,percent,6,6,5,0,1,-63.10796915105226,23.453087657155216,,-13.884160128773216
+shared,population,first only,joint-hicache,dynamic-hicache,p95_e2e_ms,percent,6,6,5,0,1,-53.795161048471854,16.300383560593712,,-12.137049065764849
+shared,population,first only,joint-hicache,dynamic-hicache,host_cached_tokens,percent,3,6,3,0,0,-56.30252100840336,-0.8928571428571397,,-34.845764028339055
+shared,population,first only,joint-hicache,dynamic-hicache,cpu_restored_tokens,percent,3,6,3,0,0,-56.30252100840336,-0.8928571428571397,,-34.845764028339055
+shared,population,first only,joint-hicache,dynamic-hicache,h2d_bytes,percent,3,6,3,0,0,-56.30252100840336,-0.8928571428571397,,-34.845764028339055
+shared,population,first only,joint-hicache,dynamic-hicache,h2d_copy_batches,percent,3,6,3,0,0,-48.0,-2.752293577981646,,-27.294806535556404
+shared,population,first only,joint-hicache,dynamic-hicache,h2d_gpu_stream_ms,percent,3,6,3,0,0,-58.74619497176714,-2.777356258256969,,-30.845394534559677
+shared,population,first only,joint-hicache,dynamic-hicache,cpu_backed_up_tokens,percent,6,6,4,1,1,-0.010688654756452198,0.006107989249937162,,-0.002545005886123164
+shared,population,first only,joint-hicache,dynamic-hicache,d2h_bytes,percent,6,6,4,1,1,-0.010688654756452198,0.006107989249937162,,-0.002545005886123164
+shared,population,first only,joint-hicache,dynamic-hicache,d2h_copy_batches,percent,6,6,4,1,1,-17.910447761194025,0.9389671361502261,,-4.802864107151783
+shared,population,first only,joint-hicache,dynamic-hicache,d2h_gpu_stream_ms,percent,6,6,4,0,2,-33.06150024866764,8.388098913557185,,-9.895389557920975
+shared,population,first only,joint-hicache,dynamic-hicache,h2d_active_gb_s,percent,3,6,1,0,2,-22.547623982447153,5.923511689870531,,-5.784675462834565
+shared,population,first only,joint-hicache,dynamic-hicache,h2d_active_mean_ms,percent,3,6,2,0,1,-20.665759561090645,8.497140780205136,,-4.883541092205046
+shared,population,first only,joint-hicache,dynamic-hicache,h2d_ms_per_1k_tokens,percent,3,6,2,0,1,-5.592253877697873,29.11159752844408,,6.139845605003091
+shared,population,first only,joint-hicache,dynamic-hicache,d2h_active_gb_s,percent,6,6,2,0,4,-7.740357014931599,49.399984105947034,,10.979287856079424
+shared,population,first only,joint-hicache,dynamic-hicache,cache_hit_pct,percentage points,6,6,0,6,0,0.0,0.0,0.0,
+shared,population,all observed,joint-hicache,restore-budget-hicache,output_tokens_s,percent,7,7,4,0,3,-22.369207112090038,19.72475259185469,,-4.067264721949582
+shared,population,all observed,joint-hicache,restore-budget-hicache,requests_s,percent,7,7,4,0,3,-22.369207112090038,19.72475259185469,,-4.067264721949582
+shared,population,all observed,joint-hicache,restore-budget-hicache,median_ttft_ms,percent,7,7,3,0,4,-20.162460248677483,34.52347468403127,,7.43828765408987
+shared,population,all observed,joint-hicache,restore-budget-hicache,median_tpot_ms,percent,7,7,2,0,5,-17.838238967632936,39.13175761803147,,9.974561555612759
+shared,population,all observed,joint-hicache,restore-budget-hicache,median_e2e_ms,percent,7,7,3,0,4,-20.837160339284523,41.430115267174195,,9.785756114048905
+shared,population,all observed,joint-hicache,restore-budget-hicache,p95_ttft_ms,percent,7,7,1,0,6,-0.9202117261557841,21.865612553319092,,7.427215737733905
+shared,population,all observed,joint-hicache,restore-budget-hicache,p95_tpot_ms,percent,7,7,2,0,5,-6.166344911028576,16.348894467331586,,4.143984849241589
+shared,population,all observed,joint-hicache,restore-budget-hicache,p95_e2e_ms,percent,7,7,2,0,5,-8.84548203240666,22.477170930738666,,6.073326853803707
+shared,population,all observed,joint-hicache,restore-budget-hicache,host_cached_tokens,percent,4,7,4,0,0,-9.302325581395355,-0.8928571428571397,,-6.575545670082306
+shared,population,all observed,joint-hicache,restore-budget-hicache,cpu_restored_tokens,percent,4,7,4,0,0,-9.302325581395355,-0.8928571428571397,,-6.575545670082306
+shared,population,all observed,joint-hicache,restore-budget-hicache,h2d_bytes,percent,4,7,4,0,0,-9.302325581395355,-0.8928571428571397,,-6.575545670082306
+shared,population,all observed,joint-hicache,restore-budget-hicache,h2d_copy_batches,percent,4,7,3,1,0,-9.302325581395355,0.0,,-6.365837382584072
+shared,population,all observed,joint-hicache,restore-budget-hicache,h2d_gpu_stream_ms,percent,4,7,1,0,3,-1.8428832990120103,38.64843319161191,,12.294764910023193
+shared,population,all observed,joint-hicache,restore-budget-hicache,cpu_backed_up_tokens,percent,7,7,2,2,3,-0.013742136444150344,0.00916226368994355,,-0.0019633279451869434
+shared,population,all observed,joint-hicache,restore-budget-hicache,d2h_bytes,percent,7,7,2,2,3,-0.013742136444150344,0.00916226368994355,,-0.0019633279451869434
+shared,population,all observed,joint-hicache,restore-budget-hicache,d2h_copy_batches,percent,7,7,4,2,1,-3.645833333333337,1.2145748987854255,,-0.7909312094887766
+shared,population,all observed,joint-hicache,restore-budget-hicache,d2h_gpu_stream_ms,percent,7,7,3,0,4,-30.91165924886623,22.54862120811325,,-1.3499795632381906
+shared,population,all observed,joint-hicache,restore-budget-hicache,h2d_active_gb_s,percent,4,7,3,0,1,-34.58442166940278,0.9678627368903792,,-16.804265626474603
+shared,population,all observed,joint-hicache,restore-budget-hicache,h2d_active_mean_ms,percent,4,7,1,0,3,-1.8428832990119992,52.8687853138285,,19.92926702282101
+shared,population,all observed,joint-hicache,restore-budget-hicache,h2d_ms_per_1k_tokens,percent,4,7,1,0,3,-0.9585849503544575,52.868785313828525,,20.198470213662855
+shared,population,all observed,joint-hicache,restore-budget-hicache,d2h_active_gb_s,percent,7,7,4,0,3,-18.410948342080314,44.75548432106291,,1.366463209358515
+shared,population,all observed,joint-hicache,restore-budget-hicache,cache_hit_pct,percentage points,7,7,0,7,0,0.0,0.0,0.0,
+shared,population,first only,joint-hicache,restore-budget-hicache,output_tokens_s,percent,6,6,3,0,3,-22.369207112090038,19.72475259185469,,-2.8263877005186067
+shared,population,first only,joint-hicache,restore-budget-hicache,requests_s,percent,6,6,3,0,3,-22.369207112090038,19.72475259185469,,-2.8263877005186067
+shared,population,first only,joint-hicache,restore-budget-hicache,median_ttft_ms,percent,6,6,3,0,3,-20.162460248677483,34.52347468403127,,3.6802363543856575
+shared,population,first only,joint-hicache,restore-budget-hicache,median_tpot_ms,percent,6,6,2,0,4,-17.838238967632936,39.13175761803147,,8.670121352382921
+shared,population,first only,joint-hicache,restore-budget-hicache,median_e2e_ms,percent,6,6,3,0,3,-20.837160339284523,41.430115267174195,,6.6213600997054645
+shared,population,first only,joint-hicache,restore-budget-hicache,p95_ttft_ms,percent,6,6,1,0,5,-0.9202117261557841,21.865612553319092,,5.81964222046667
+shared,population,first only,joint-hicache,restore-budget-hicache,p95_tpot_ms,percent,6,6,2,0,4,-6.166344911028576,16.348894467331586,,3.5188998781690684
+shared,population,first only,joint-hicache,restore-budget-hicache,p95_e2e_ms,percent,6,6,2,0,4,-8.84548203240666,22.477170930738666,,5.329618922966173
+shared,population,first only,joint-hicache,restore-budget-hicache,host_cached_tokens,percent,3,6,3,0,0,-9.302325581395355,-0.8928571428571397,,-5.648521629742076
+shared,population,first only,joint-hicache,restore-budget-hicache,cpu_restored_tokens,percent,3,6,3,0,0,-9.302325581395355,-0.8928571428571397,,-5.648521629742076
+shared,population,first only,joint-hicache,restore-budget-hicache,h2d_bytes,percent,3,6,3,0,0,-9.302325581395355,-0.8928571428571397,,-5.648521629742076
+shared,population,first only,joint-hicache,restore-budget-hicache,h2d_copy_batches,percent,3,6,2,1,0,-9.302325581395355,0.0,,-5.36603048787101
+shared,population,first only,joint-hicache,restore-budget-hicache,h2d_gpu_stream_ms,percent,3,6,1,0,2,-1.8428832990120103,38.64843319161191,,12.150715371723964
+shared,population,first only,joint-hicache,restore-budget-hicache,cpu_backed_up_tokens,percent,6,6,1,2,3,-0.013742136444150344,0.00916226368994355,,-5.8294802318670236e-08
+shared,population,first only,joint-hicache,restore-budget-hicache,d2h_bytes,percent,6,6,1,2,3,-0.013742136444150344,0.00916226368994355,,-5.8294802318670236e-08
+shared,population,first only,joint-hicache,restore-budget-hicache,d2h_copy_batches,percent,6,6,3,2,1,-3.645833333333337,1.2145748987854255,,-0.8223166904179124
+shared,population,first only,joint-hicache,restore-budget-hicache,d2h_gpu_stream_ms,percent,6,6,3,0,3,-30.91165924886623,22.54862120811325,,-2.6546327630011524
+shared,population,first only,joint-hicache,restore-budget-hicache,h2d_active_gb_s,percent,3,6,2,0,1,-34.58442166940278,0.9678627368903792,,-15.870818962206723
+shared,population,first only,joint-hicache,restore-budget-hicache,h2d_active_mean_ms,percent,3,6,1,0,2,-1.8428832990119992,52.8687853138285,,18.509997995328618
+shared,population,first only,joint-hicache,restore-budget-hicache,h2d_ms_per_1k_tokens,percent,3,6,1,0,2,-0.9585849503544575,52.868785313828525,,18.864820465894084
+shared,population,first only,joint-hicache,restore-budget-hicache,d2h_active_gb_s,percent,6,6,3,0,3,-18.410948342080314,44.75548432106291,,2.7270252093695824
+shared,population,first only,joint-hicache,restore-budget-hicache,cache_hit_pct,percentage points,6,6,0,6,0,0.0,0.0,0.0,
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,output_tokens_s,percent,7,7,2,0,5,-4.5025777160125235,114.4066228741619,,16.585043988986236
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,requests_s,percent,7,7,2,0,5,-4.5025777160125235,114.4066228741619,,16.585043988986236
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,median_ttft_ms,percent,7,7,5,0,2,-46.091971437181634,3.66728705785897,,-14.600530226820796
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,median_tpot_ms,percent,7,7,3,0,4,-7.907118167244331,8.468081029855789,,1.1813517045927036
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,median_e2e_ms,percent,7,7,4,0,3,-42.05738285866579,1.1095515285374224,,-12.612695857787026
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,p95_ttft_ms,percent,7,7,4,0,3,-65.79445459478697,19.417140858374605,,-20.422547120265133
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,p95_tpot_ms,percent,7,7,5,0,2,-68.29189394721212,10.190070253884432,,-15.079375847545219
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,p95_e2e_ms,percent,7,7,5,0,2,-62.06447320410631,0.7341981249340934,,-18.276519556281066
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,host_cached_tokens,percent,4,7,3,1,0,-51.82072829131652,0.0,,-36.88820709597023
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,cpu_restored_tokens,percent,4,7,3,1,0,-51.82072829131652,0.0,,-36.88820709597023
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,h2d_bytes,percent,4,7,3,1,0,-51.82072829131652,0.0,,-36.88820709597023
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,h2d_copy_batches,percent,4,7,4,0,0,-42.666666666666664,-2.752293577981646,,-28.59303399393669
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,h2d_gpu_stream_ms,percent,4,7,4,0,0,-70.24574740688185,-0.952017531333571,,-43.384191909309145
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,cpu_backed_up_tokens,percent,7,7,4,1,2,-0.007634636820330609,0.0030539013589958586,,-0.0017451312201988145
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,d2h_bytes,percent,7,7,4,1,2,-0.007634636820330609,0.0030539013589958586,,-0.0017451312201988145
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,d2h_copy_batches,percent,7,7,5,1,1,-17.41293532338308,2.8169014084507005,,-6.053273372458035
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,d2h_gpu_stream_ms,percent,7,7,6,0,1,-35.65637402316623,8.157395323358706,,-7.3666305295310375
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,h2d_active_gb_s,percent,4,7,1,0,3,-14.08695537488982,61.92398568205621,,11.473800396760602
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,h2d_active_mean_ms,percent,4,7,3,0,1,-48.10304780270091,1.8512272555154752,,-20.71388653330617
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,h2d_ms_per_1k_tokens,percent,4,7,3,0,1,-38.24262688521408,16.396759579828178,,-10.292822489161358
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,d2h_active_gb_s,percent,7,7,1,0,6,-7.54921097699145,55.420295923894635,,7.950574874272198
+shared,population,all observed,restore-budget-hicache,dynamic-hicache,cache_hit_pct,percentage points,7,7,0,7,0,0.0,0.0,0.0,
+shared,population,first only,restore-budget-hicache,dynamic-hicache,output_tokens_s,percent,6,6,2,0,4,-4.5025777160125235,114.4066228741619,,14.8889735589383
+shared,population,first only,restore-budget-hicache,dynamic-hicache,requests_s,percent,6,6,2,0,4,-4.5025777160125235,114.4066228741619,,14.8889735589383
+shared,population,first only,restore-budget-hicache,dynamic-hicache,median_ttft_ms,percent,6,6,4,0,2,-46.091971437181634,3.66728705785897,,-12.792377462943506
+shared,population,first only,restore-budget-hicache,dynamic-hicache,median_tpot_ms,percent,6,6,3,0,3,-7.907118167244331,4.448552924007365,,0.015404781159622516
+shared,population,first only,restore-budget-hicache,dynamic-hicache,median_e2e_ms,percent,6,6,3,0,3,-42.05738285866579,1.1095515285374224,,-11.060533894525982
+shared,population,first only,restore-budget-hicache,dynamic-hicache,p95_ttft_ms,percent,6,6,3,0,3,-65.79445459478697,19.417140858374605,,-17.902167737804675
+shared,population,first only,restore-budget-hicache,dynamic-hicache,p95_tpot_ms,percent,6,6,4,0,2,-68.29189394721212,10.190070253884432,,-16.8114808285481
+shared,population,first only,restore-budget-hicache,dynamic-hicache,p95_e2e_ms,percent,6,6,4,0,2,-62.06447320410631,0.7341981249340934,,-16.58286450414812
+shared,population,first only,restore-budget-hicache,dynamic-hicache,host_cached_tokens,percent,3,6,2,1,0,-51.82072829131652,0.0,,-30.945188038304984
+shared,population,first only,restore-budget-hicache,dynamic-hicache,cpu_restored_tokens,percent,3,6,2,1,0,-51.82072829131652,0.0,,-30.945188038304984
+shared,population,first only,restore-budget-hicache,dynamic-hicache,h2d_bytes,percent,3,6,2,1,0,-51.82072829131652,0.0,,-30.945188038304984
+shared,population,first only,restore-budget-hicache,dynamic-hicache,h2d_copy_batches,percent,3,6,3,0,0,-42.666666666666664,-2.752293577981646,,-23.17220355516718
+shared,population,first only,restore-budget-hicache,dynamic-hicache,h2d_gpu_stream_ms,percent,3,6,3,0,0,-70.24574740688185,-0.952017531333571,,-38.337793712481336
+shared,population,first only,restore-budget-hicache,dynamic-hicache,cpu_backed_up_tokens,percent,6,6,4,1,1,-0.007634636820330609,0.0030539013589958586,,-0.002544947592808544
+shared,population,first only,restore-budget-hicache,dynamic-hicache,d2h_bytes,percent,6,6,4,1,1,-0.007634636820330609,0.0030539013589958586,,-0.002544947592808544
+shared,population,first only,restore-budget-hicache,dynamic-hicache,d2h_copy_batches,percent,6,6,4,1,1,-17.41293532338308,2.8169014084507005,,-4.013551520767667
+shared,population,first only,restore-budget-hicache,dynamic-hicache,d2h_gpu_stream_ms,percent,6,6,5,0,1,-35.65637402316623,8.157395323358706,,-7.438214062402526
+shared,population,first only,restore-budget-hicache,dynamic-hicache,h2d_active_gb_s,percent,3,6,1,0,2,-14.08695537488982,61.92398568205621,,11.988876362461154
+shared,population,first only,restore-budget-hicache,dynamic-hicache,h2d_active_mean_ms,percent,3,6,2,0,1,-48.10304780270091,1.8512272555154752,,-19.73971773120423
+shared,population,first only,restore-budget-hicache,dynamic-hicache,h2d_ms_per_1k_tokens,percent,3,6,2,0,1,-38.24262688521408,16.396759579828178,,-10.705417137732665
+shared,population,first only,restore-budget-hicache,dynamic-hicache,d2h_active_gb_s,percent,6,6,1,0,5,-7.54921097699145,55.420295923894635,,8.033195383484305
+shared,population,first only,restore-budget-hicache,dynamic-hicache,cache_hit_pct,percentage points,6,6,0,6,0,0.0,0.0,0.0,
+shared,population,all observed,static-hicache,static,output_tokens_s,percent,7,7,7,0,0,-30.505443111215946,-4.001092449157606,,-11.12345086696317
+shared,population,all observed,static-hicache,static,requests_s,percent,7,7,7,0,0,-30.505443111215946,-4.001092449157606,,-11.12345086696317
+shared,population,all observed,static-hicache,static,median_ttft_ms,percent,7,7,2,0,5,-30.09407298571566,18.057412841108622,,-0.04049832047089419
+shared,population,all observed,static-hicache,static,median_tpot_ms,percent,7,7,1,0,6,-2.650800447831214,28.849772796988216,,11.099911900872183
+shared,population,all observed,static-hicache,static,median_e2e_ms,percent,7,7,2,0,5,-4.97915793699617,24.82088431975551,,6.85810363207795
+shared,population,all observed,static-hicache,static,p95_ttft_ms,percent,7,7,0,0,7,3.0362622410199602,74.07774380768517,,27.387010395648414
+shared,population,all observed,static-hicache,static,p95_tpot_ms,percent,7,7,0,0,7,4.936412464030848,54.927819893043164,,16.128219708196024
+shared,population,all observed,static-hicache,static,p95_e2e_ms,percent,7,7,0,0,7,5.018494138063367,70.09899083336472,,19.00074814120667
+shared,population,all observed,static-hicache,static,cache_hit_pct,percentage points,7,7,0,3,4,0.0,81.61,39.28857142857143,
+shared,population,first only,static-hicache,static,output_tokens_s,percent,6,6,6,0,0,-30.505443111215946,-4.001092449157606,,-11.960338112642589
+shared,population,first only,static-hicache,static,requests_s,percent,6,6,6,0,0,-30.505443111215946,-4.001092449157606,,-11.960338112642589
+shared,population,first only,static-hicache,static,median_ttft_ms,percent,6,6,1,0,5,-30.09407298571566,18.057412841108622,,1.752511104907728
+shared,population,first only,static-hicache,static,median_tpot_ms,percent,6,6,1,0,5,-2.650800447831214,28.849772796988216,,13.015244691830796
+shared,population,first only,static-hicache,static,median_e2e_ms,percent,6,6,1,0,5,-4.685362447068764,24.82088431975551,,8.969651169581173
+shared,population,first only,static-hicache,static,p95_ttft_ms,percent,6,6,0,0,6,3.0362622410199602,74.07774380768517,,28.779749201889437
+shared,population,first only,static-hicache,static,p95_tpot_ms,percent,6,6,0,0,6,4.936412464030848,54.927819893043164,,17.259569025392075
+shared,population,first only,static-hicache,static,p95_e2e_ms,percent,6,6,0,0,6,5.018494138063367,70.09899083336472,,19.038254964040078
+shared,population,first only,static-hicache,static,cache_hit_pct,percentage points,6,6,0,3,3,0.0,81.61,35.09166666666667,
+shared,replay,all observed,dynamic,static,output_tokens_s,percent,7,7,3,0,4,-6.041505255419977,22.135821729789562,,1.7588296606689369
+shared,replay,all observed,dynamic,static,requests_s,percent,7,7,3,0,4,-6.041505255419977,22.135821729789562,,1.7588296606689369
+shared,replay,all observed,dynamic,static,median_ttft_ms,percent,7,7,3,0,4,-30.017116807120903,2.089742612197276,,-4.625192322534488
+shared,replay,all observed,dynamic,static,median_tpot_ms,percent,7,7,2,0,5,-34.54307401736123,7.409842229703689,,-3.1650338090103314
+shared,replay,all observed,dynamic,static,median_e2e_ms,percent,7,7,3,0,4,-28.714468831106654,5.278143608640629,,-3.300483667224152
+shared,replay,all observed,dynamic,static,p95_ttft_ms,percent,7,7,4,0,3,-30.88262053373667,8.208500126242303,,-5.093366739374472
+shared,replay,all observed,dynamic,static,p95_tpot_ms,percent,7,7,5,0,2,-38.08778014345581,3.6533983546241933,,-7.309682271818241
+shared,replay,all observed,dynamic,static,p95_e2e_ms,percent,7,7,3,0,4,-33.40947213579144,5.764009915775148,,-3.953530352312018
+shared,replay,all observed,dynamic,static,cache_hit_pct,percentage points,7,7,3,3,1,-2.9400000000000013,0.6900000000000013,-0.7471428571428562,
+shared,replay,first only,dynamic,static,output_tokens_s,percent,6,6,2,0,4,-6.041505255419977,22.135821729789562,,2.508526150166923
+shared,replay,first only,dynamic,static,requests_s,percent,6,6,2,0,4,-6.041505255419977,22.135821729789562,,2.508526150166923
+shared,replay,first only,dynamic,static,median_ttft_ms,percent,6,6,3,0,3,-30.017116807120903,2.089742612197276,,-5.501600726220879
+shared,replay,first only,dynamic,static,median_tpot_ms,percent,6,6,2,0,4,-34.54307401736123,7.285386308636843,,-4.823391244729736
+shared,replay,first only,dynamic,static,median_e2e_ms,percent,6,6,3,0,3,-28.714468831106654,5.278143608640629,,-4.521975276111867
+shared,replay,first only,dynamic,static,p95_ttft_ms,percent,6,6,4,0,2,-30.88262053373667,8.208500126242303,,-6.895187833666161
+shared,replay,first only,dynamic,static,p95_tpot_ms,percent,6,6,4,0,2,-38.08778014345581,3.6533983546241933,,-7.888203600589671
+shared,replay,first only,dynamic,static,p95_e2e_ms,percent,6,6,3,0,3,-33.40947213579144,5.764009915775148,,-5.480347814987918
+shared,replay,first only,dynamic,static,cache_hit_pct,percentage points,6,6,2,3,1,-2.9400000000000013,0.6900000000000013,-0.3816666666666653,
+shared,replay,all observed,dynamic-hicache,dynamic,output_tokens_s,percent,7,7,7,0,0,-74.0480994369251,-21.700809734002636,,-45.781527026873825
+shared,replay,all observed,dynamic-hicache,dynamic,requests_s,percent,7,7,7,0,0,-74.0480994369251,-21.700809734002636,,-45.781527026873825
+shared,replay,all observed,dynamic-hicache,dynamic,median_ttft_ms,percent,7,7,0,0,7,55.64173506795178,256.7750115361802,,125.48691615899949
+shared,replay,all observed,dynamic-hicache,dynamic,median_tpot_ms,percent,7,7,0,0,7,19.80583184626554,233.04242803754605,,73.18468458043822
+shared,replay,all observed,dynamic-hicache,dynamic,median_e2e_ms,percent,7,7,0,0,7,27.102918115834584,295.7644363455928,,86.23610714046852
+shared,replay,all observed,dynamic-hicache,dynamic,p95_ttft_ms,percent,7,7,0,0,7,105.60526692654358,361.56687073066706,,180.66568964627203
+shared,replay,all observed,dynamic-hicache,dynamic,p95_tpot_ms,percent,7,7,0,0,7,26.622122885999254,429.474948198284,,98.63885498241312
+shared,replay,all observed,dynamic-hicache,dynamic,p95_e2e_ms,percent,7,7,0,0,7,31.436880218556308,327.75010699519356,,93.30240265950096
+shared,replay,all observed,dynamic-hicache,dynamic,cache_hit_pct,percentage points,7,7,0,0,7,5.829999999999998,99.21000000000001,51.33428571428571,
+shared,replay,first only,dynamic-hicache,dynamic,output_tokens_s,percent,6,6,6,0,0,-74.0480994369251,-21.700809734002636,,-45.168182063949615
+shared,replay,first only,dynamic-hicache,dynamic,requests_s,percent,6,6,6,0,0,-74.0480994369251,-21.700809734002636,,-45.168182063949615
+shared,replay,first only,dynamic-hicache,dynamic,median_ttft_ms,percent,6,6,0,0,6,55.64173506795178,256.7750115361802,,130.17110213310073
+shared,replay,first only,dynamic-hicache,dynamic,median_tpot_ms,percent,6,6,0,0,6,19.80583184626554,233.04242803754605,,72.37590141818808
+shared,replay,first only,dynamic-hicache,dynamic,median_e2e_ms,percent,6,6,0,0,6,27.102918115834584,295.7644363455928,,84.237607515695
+shared,replay,first only,dynamic-hicache,dynamic,p95_ttft_ms,percent,6,6,0,0,6,107.2046219601416,361.56687073066706,,195.6073125664364
+shared,replay,first only,dynamic-hicache,dynamic,p95_tpot_ms,percent,6,6,0,0,6,26.622122885999254,429.474948198284,,96.04117453221454
+shared,replay,first only,dynamic-hicache,dynamic,p95_e2e_ms,percent,6,6,0,0,6,31.436880218556308,327.75010699519356,,92.08414428560701
+shared,replay,first only,dynamic-hicache,dynamic,cache_hit_pct,percentage points,6,6,0,0,6,5.829999999999998,99.21000000000001,46.41,
+shared,replay,all observed,dynamic-hicache,static-hicache,output_tokens_s,percent,7,7,4,0,3,-48.16594017199499,14.677770657965784,,-11.90742639250012
+shared,replay,all observed,dynamic-hicache,static-hicache,requests_s,percent,7,7,4,0,3,-48.16594017199499,14.677770657965784,,-11.90742639250012
+shared,replay,all observed,dynamic-hicache,static-hicache,median_ttft_ms,percent,7,7,3,0,4,-21.858008197959222,81.76486937113086,,9.069621325355403
+shared,replay,all observed,dynamic-hicache,static-hicache,median_tpot_ms,percent,7,7,3,0,4,-13.239217883625221,81.33870824499955,,8.663965204318824
+shared,replay,all observed,dynamic-hicache,static-hicache,median_e2e_ms,percent,7,7,3,0,4,-12.380307553724634,104.30214212483256,,12.074183016961126
+shared,replay,all observed,dynamic-hicache,static-hicache,p95_ttft_ms,percent,7,7,1,0,6,-13.914819842796044,122.19729154387302,,25.71075408472634
+shared,replay,all observed,dynamic-hicache,static-hicache,p95_tpot_ms,percent,7,7,3,0,4,-21.38287337379814,150.93388786856755,,13.702260207931483
+shared,replay,all observed,dynamic-hicache,static-hicache,p95_e2e_ms,percent,7,7,3,0,4,-19.523143136287235,116.06905157317038,,13.14840458990314
+shared,replay,all observed,dynamic-hicache,static-hicache,host_cached_tokens,percent,7,7,3,3,1,-0.7282913165266081,0.7874015748031482,,-0.2010192805723343
+shared,replay,all observed,dynamic-hicache,static-hicache,cpu_restored_tokens,percent,7,7,3,3,1,-0.7282913165266081,0.7874015748031482,,-0.2010192805723343
+shared,replay,all observed,dynamic-hicache,static-hicache,h2d_bytes,percent,7,7,3,3,1,-0.7282913165266081,0.7874015748031482,,-0.2010192805723343
+shared,replay,all observed,dynamic-hicache,static-hicache,h2d_copy_batches,percent,7,7,1,1,5,-0.8000000000000007,1.2195121951219523,,0.6722555614548487
+shared,replay,all observed,dynamic-hicache,static-hicache,h2d_gpu_stream_ms,percent,7,7,1,0,6,-18.77828127769248,67.86971284623779,,17.679286202229115
+shared,replay,all observed,dynamic-hicache,static-hicache,cpu_backed_up_tokens,percent,7,7,4,0,3,-20.495495495495497,3.549295774647887,,-7.573239695019252
+shared,replay,all observed,dynamic-hicache,static-hicache,d2h_bytes,percent,7,7,4,0,3,-20.495495495495497,3.549295774647887,,-7.573239695019252
+shared,replay,all observed,dynamic-hicache,static-hicache,d2h_copy_batches,percent,7,7,3,3,1,-33.333333333333336,5.555555555555558,,-9.03399752361872
+shared,replay,all observed,dynamic-hicache,static-hicache,d2h_gpu_stream_ms,percent,7,7,3,0,4,-31.873120220664187,88.82789322929032,,3.6489311237801747
+shared,replay,all observed,dynamic-hicache,static-hicache,h2d_active_gb_s,percent,7,7,6,0,1,-40.86383600691421,23.119778272477042,,-15.194097499941128
+shared,replay,all observed,dynamic-hicache,static-hicache,h2d_active_mean_ms,percent,7,7,1,0,6,-19.433295138356243,65.84718618543974,,16.893463393588526
+shared,replay,all observed,dynamic-hicache,static-hicache,h2d_ms_per_1k_tokens,percent,7,7,1,0,6,-18.77828127769248,69.10126265831518,,17.91632074186178
+shared,replay,all observed,dynamic-hicache,static-hicache,d2h_active_gb_s,percent,7,7,4,0,3,-45.16207642643673,37.27451499320471,,-10.827097488731086
+shared,replay,all observed,dynamic-hicache,static-hicache,cache_hit_pct,percentage points,7,7,0,7,0,0.0,0.0,0.0,
+shared,replay,first only,dynamic-hicache,static-hicache,output_tokens_s,percent,6,6,3,0,3,-48.16594017199499,14.677770657965784,,-12.614759544408571
+shared,replay,first only,dynamic-hicache,static-hicache,requests_s,percent,6,6,3,0,3,-48.16594017199499,14.677770657965784,,-12.614759544408571
+shared,replay,first only,dynamic-hicache,static-hicache,median_ttft_ms,percent,6,6,3,0,3,-21.858008197959222,81.76486937113086,,9.27535884298958
+shared,replay,first only,dynamic-hicache,static-hicache,median_tpot_ms,percent,6,6,3,0,3,-13.239217883625221,81.33870824499955,,10.089653934688902
+shared,replay,first only,dynamic-hicache,static-hicache,median_e2e_ms,percent,6,6,3,0,3,-12.380307553724634,104.30214212483256,,12.492360782756462
+shared,replay,first only,dynamic-hicache,static-hicache,p95_ttft_ms,percent,6,6,1,0,5,-13.914819842796044,122.19729154387302,,28.181304310226075
+shared,replay,first only,dynamic-hicache,static-hicache,p95_tpot_ms,percent,6,6,3,0,3,-21.38287337379814,150.93388786856755,,13.338751012909356
+shared,replay,first only,dynamic-hicache,static-hicache,p95_e2e_ms,percent,6,6,3,0,3,-19.523143136287235,116.06905157317038,,13.589917799599661
+shared,replay,first only,dynamic-hicache,static-hicache,host_cached_tokens,percent,6,6,2,3,1,-0.7282913165266081,0.7874015748031482,,-0.11286873254965357
+shared,replay,first only,dynamic-hicache,static-hicache,cpu_restored_tokens,percent,6,6,2,3,1,-0.7282913165266081,0.7874015748031482,,-0.11286873254965357
+shared,replay,first only,dynamic-hicache,static-hicache,h2d_bytes,percent,6,6,2,3,1,-0.7282913165266081,0.7874015748031482,,-0.11286873254965357
+shared,replay,first only,dynamic-hicache,static-hicache,h2d_copy_batches,percent,6,6,1,1,4,-0.8000000000000007,1.2195121951219523,,0.5813342181890668
+shared,replay,first only,dynamic-hicache,static-hicache,h2d_gpu_stream_ms,percent,6,6,1,0,5,-18.77828127769248,67.86971284623779,,19.46492386862171
+shared,replay,first only,dynamic-hicache,static-hicache,cpu_backed_up_tokens,percent,6,6,4,0,2,-20.495495495495497,3.549295774647887,,-9.307196409769269
+shared,replay,first only,dynamic-hicache,static-hicache,d2h_bytes,percent,6,6,4,0,2,-20.495495495495497,3.549295774647887,,-9.307196409769269
+shared,replay,first only,dynamic-hicache,static-hicache,d2h_copy_batches,percent,6,6,3,2,1,-33.333333333333336,5.555555555555558,,-10.458239626451482
+shared,replay,first only,dynamic-hicache,static-hicache,d2h_gpu_stream_ms,percent,6,6,3,0,3,-31.873120220664187,88.82789322929032,,4.055782537561248
+shared,replay,first only,dynamic-hicache,static-hicache,h2d_active_gb_s,percent,6,6,5,0,1,-40.86383600691421,23.119778272477042,,-16.38790028669964
+shared,replay,first only,dynamic-hicache,static-hicache,h2d_active_mean_ms,percent,6,6,1,0,5,-19.433295138356243,65.84718618543974,,18.774447363631943
+shared,replay,first only,dynamic-hicache,static-hicache,h2d_ms_per_1k_tokens,percent,6,6,1,0,5,-18.77828127769248,69.10126265831518,,19.59991477656049
+shared,replay,first only,dynamic-hicache,static-hicache,d2h_active_gb_s,percent,6,6,4,0,2,-45.16207642643673,37.27451499320471,,-12.842130078169223
+shared,replay,first only,dynamic-hicache,static-hicache,cache_hit_pct,percentage points,6,6,0,6,0,0.0,0.0,0.0,
+shared,replay,all observed,joint-hicache,dynamic-hicache,output_tokens_s,percent,7,7,5,0,2,-28.84893724733012,34.85485169095417,,-4.9568645373119
+shared,replay,all observed,joint-hicache,dynamic-hicache,requests_s,percent,7,7,5,0,2,-28.84893724733012,34.85485169095417,,-4.9568645373119
+shared,replay,all observed,joint-hicache,dynamic-hicache,median_ttft_ms,percent,7,7,2,0,5,-27.514518246380426,36.98499540643188,,8.473778925818642
+shared,replay,all observed,joint-hicache,dynamic-hicache,median_tpot_ms,percent,7,7,2,0,5,-30.444486147185135,42.04099807605779,,5.5377971010180715
+shared,replay,all observed,joint-hicache,dynamic-hicache,median_e2e_ms,percent,7,7,2,0,5,-30.880789352138205,45.326327321283586,,6.559270094185243
+shared,replay,all observed,joint-hicache,dynamic-hicache,p95_ttft_ms,percent,7,7,2,0,5,-42.95688801200986,41.041053646283544,,-1.519999024658647
+shared,replay,all observed,joint-hicache,dynamic-hicache,p95_tpot_ms,percent,7,7,2,0,5,-19.527023887975847,33.578379266003026,,6.153609008039629
+shared,replay,all observed,joint-hicache,dynamic-hicache,p95_e2e_ms,percent,7,7,2,0,5,-25.265185643899112,42.93388220196866,,4.9782076734920855
+shared,replay,all observed,joint-hicache,dynamic-hicache,host_cached_tokens,percent,7,7,0,4,3,0.0,5.586907449209932,,1.9859109643676653
+shared,replay,all observed,joint-hicache,dynamic-hicache,cpu_restored_tokens,percent,7,7,0,4,3,0.0,5.586907449209932,,1.9859109643676653
+shared,replay,all observed,joint-hicache,dynamic-hicache,h2d_bytes,percent,7,7,0,4,3,0.0,5.586907449209932,,1.9859109643676653
+shared,replay,all observed,joint-hicache,dynamic-hicache,h2d_copy_batches,percent,7,7,1,1,5,-2.4193548387096753,130.55555555555554,,31.69345057126851
+shared,replay,all observed,joint-hicache,dynamic-hicache,h2d_gpu_stream_ms,percent,7,7,2,0,5,-38.230406961730445,26.47718447016265,,-6.7384780817772105
+shared,replay,all observed,joint-hicache,dynamic-hicache,cpu_backed_up_tokens,percent,7,7,6,0,1,-22.85092491838956,10.410764872521238,,-12.584678322705777
+shared,replay,all observed,joint-hicache,dynamic-hicache,d2h_bytes,percent,7,7,6,0,1,-22.85092491838956,10.410764872521238,,-12.584678322705777
+shared,replay,all observed,joint-hicache,dynamic-hicache,d2h_copy_batches,percent,7,7,1,1,5,-19.047619047619047,15.789473684210531,,4.744335022467672
+shared,replay,all observed,joint-hicache,dynamic-hicache,d2h_gpu_stream_ms,percent,7,7,6,0,1,-51.673665202344665,8.879961017598825,,-17.564829183871534
+shared,replay,all observed,joint-hicache,dynamic-hicache,h2d_active_gb_s,percent,7,7,4,0,3,-16.517031991553356,70.93670567619448,,9.35475731759443
+shared,replay,all observed,joint-hicache,dynamic-hicache,h2d_active_mean_ms,percent,7,7,5,0,2,-57.276031481863555,10.998848267146277,,-29.182870132366624
+shared,replay,all observed,joint-hicache,dynamic-hicache,h2d_ms_per_1k_tokens,percent,7,7,3,0,4,-41.49881407599485,19.784912282805035,,-8.554504209108893
+shared,replay,all observed,joint-hicache,dynamic-hicache,d2h_active_gb_s,percent,7,7,4,0,3,-22.509484201080532,79.23123530095862,,6.041293797126923
+shared,replay,all observed,joint-hicache,dynamic-hicache,cache_hit_pct,percentage points,7,7,0,7,0,0.0,0.0,0.0,
+shared,replay,first only,joint-hicache,dynamic-hicache,output_tokens_s,percent,6,6,4,0,2,-17.12247647137428,34.85485169095417,,-0.2581737368286485
+shared,replay,first only,joint-hicache,dynamic-hicache,requests_s,percent,6,6,4,0,2,-17.12247647137428,34.85485169095417,,-0.2581737368286485
+shared,replay,first only,joint-hicache,dynamic-hicache,median_ttft_ms,percent,6,6,2,0,4,-27.514518246380426,32.27373099917181,,4.335811552965696
+shared,replay,first only,joint-hicache,dynamic-hicache,median_tpot_ms,percent,6,6,2,0,4,-30.444486147185135,23.98295575626308,,0.4400861321767646
+shared,replay,first only,joint-hicache,dynamic-hicache,median_e2e_ms,percent,6,6,2,0,4,-30.880789352138205,27.182428451492612,,1.1887878505500549
+shared,replay,first only,joint-hicache,dynamic-hicache,p95_ttft_ms,percent,6,6,2,0,4,-42.95688801200986,15.998105932056085,,-7.242622604652982
+shared,replay,first only,joint-hicache,dynamic-hicache,p95_tpot_ms,percent,6,6,2,0,4,-19.527023887975847,28.92205135351982,,2.164778142157364
+shared,replay,first only,joint-hicache,dynamic-hicache,p95_e2e_ms,percent,6,6,2,0,4,-25.265185643899112,19.99426866954046,,-0.285155964004713
+shared,replay,first only,joint-hicache,dynamic-hicache,host_cached_tokens,percent,6,6,0,4,2,0.0,5.586907449209932,,1.397799704110425
+shared,replay,first only,joint-hicache,dynamic-hicache,cpu_restored_tokens,percent,6,6,0,4,2,0.0,5.586907449209932,,1.397799704110425
+shared,replay,first only,joint-hicache,dynamic-hicache,h2d_bytes,percent,6,6,0,4,2,0.0,5.586907449209932,,1.397799704110425
+shared,replay,first only,joint-hicache,dynamic-hicache,h2d_copy_batches,percent,6,6,1,1,4,-2.4193548387096753,130.55555555555554,,29.660496680568606
+shared,replay,first only,joint-hicache,dynamic-hicache,h2d_gpu_stream_ms,percent,6,6,2,0,4,-38.230406961730445,8.313392260683061,,-11.355686046593993
+shared,replay,first only,joint-hicache,dynamic-hicache,cpu_backed_up_tokens,percent,6,6,5,0,1,-22.85092491838956,10.410764872521238,,-12.450723658479458
+shared,replay,first only,joint-hicache,dynamic-hicache,d2h_bytes,percent,6,6,5,0,1,-22.85092491838956,10.410764872521238,,-12.450723658479458
+shared,replay,first only,joint-hicache,dynamic-hicache,d2h_copy_batches,percent,6,6,1,1,4,-19.047619047619047,15.789473684210531,,3.9682844177990395
+shared,replay,first only,joint-hicache,dynamic-hicache,d2h_gpu_stream_ms,percent,6,6,5,0,1,-51.673665202344665,8.879961017598825,,-18.995650876314706
+shared,replay,first only,joint-hicache,dynamic-hicache,h2d_active_gb_s,percent,6,6,3,0,3,-7.675313354303248,70.93670567619448,,14.387257548643229
+shared,replay,first only,joint-hicache,dynamic-hicache,h2d_active_mean_ms,percent,6,6,4,0,2,-57.276031481863555,10.998848267146277,,-31.63352275921787
+shared,replay,first only,joint-hicache,dynamic-hicache,h2d_ms_per_1k_tokens,percent,6,6,3,0,3,-41.49881407599485,8.313392260683061,,-12.577675046125702
+shared,replay,first only,joint-hicache,dynamic-hicache,d2h_active_gb_s,percent,6,6,3,0,3,-22.509484201080532,79.23123530095862,,8.07972323540531
+shared,replay,first only,joint-hicache,dynamic-hicache,cache_hit_pct,percentage points,6,6,0,6,0,0.0,0.0,0.0,
+shared,replay,all observed,joint-hicache,restore-budget-hicache,output_tokens_s,percent,7,7,5,0,2,-21.881497776965077,26.91948301255982,,-3.026322334828102
+shared,replay,all observed,joint-hicache,restore-budget-hicache,requests_s,percent,7,7,5,0,2,-21.881497776965077,26.91948301255982,,-3.026322334828102
+shared,replay,all observed,joint-hicache,restore-budget-hicache,median_ttft_ms,percent,7,7,2,0,5,-13.870038745818336,29.756426738901443,,9.495548721376545
+shared,replay,all observed,joint-hicache,restore-budget-hicache,median_tpot_ms,percent,7,7,2,0,5,-18.341079496145028,29.85060512459421,,3.5612293482798485
+shared,replay,all observed,joint-hicache,restore-budget-hicache,median_e2e_ms,percent,7,7,2,0,5,-18.19231694220338,27.753068474370778,,7.63363253674163
+shared,replay,all observed,joint-hicache,restore-budget-hicache,p95_ttft_ms,percent,7,7,2,0,5,-38.70551115383519,34.76692738329488,,5.283818498128157
+shared,replay,all observed,joint-hicache,restore-budget-hicache,p95_tpot_ms,percent,7,7,2,0,5,-21.09122404737853,20.573731176350705,,4.025541646004971
+shared,replay,all observed,joint-hicache,restore-budget-hicache,p95_e2e_ms,percent,7,7,2,0,5,-21.82346580364687,25.128844982416034,,4.727395861400185
+shared,replay,all observed,joint-hicache,restore-budget-hicache,host_cached_tokens,percent,7,7,0,4,3,0.0,6.731317741015408,,2.5419562657608807
+shared,replay,all observed,joint-hicache,restore-budget-hicache,cpu_restored_tokens,percent,7,7,0,4,3,0.0,6.731317741015408,,2.5419562657608807
+shared,replay,all observed,joint-hicache,restore-budget-hicache,h2d_bytes,percent,7,7,0,4,3,0.0,6.731317741015408,,2.5419562657608807
+shared,replay,all observed,joint-hicache,restore-budget-hicache,h2d_copy_batches,percent,7,7,2,4,1,-3.9682539682539653,1.6393442622950838,,-0.7782422902436914
+shared,replay,all observed,joint-hicache,restore-budget-hicache,h2d_gpu_stream_ms,percent,7,7,2,0,5,-38.437463772081294,13.232545358198,,-4.375745232803007
+shared,replay,all observed,joint-hicache,restore-budget-hicache,cpu_backed_up_tokens,percent,7,7,5,0,2,-31.860579283259693,55.772994129158505,,2.261272959361782
+shared,replay,all observed,joint-hicache,restore-budget-hicache,d2h_bytes,percent,7,7,5,0,2,-31.860579283259693,55.772994129158505,,2.261272959361782
+shared,replay,all observed,joint-hicache,restore-budget-hicache,d2h_copy_batches,percent,7,7,3,0,4,-26.086956521739136,64.28571428571428,,9.065806371649842
+shared,replay,all observed,joint-hicache,restore-budget-hicache,d2h_gpu_stream_ms,percent,7,7,3,0,4,-52.932594456544855,89.58504775687355,,-0.4233772738370334
+shared,replay,all observed,joint-hicache,restore-budget-hicache,h2d_active_gb_s,percent,7,7,4,0,3,-8.765363480858813,62.436452633752616,,7.234254024154696
+shared,replay,all observed,joint-hicache,restore-budget-hicache,h2d_active_mean_ms,percent,7,7,2,0,5,-36.53346780626937,13.232545358197978,,-3.625719827583318
+shared,replay,all observed,joint-hicache,restore-budget-hicache,h2d_ms_per_1k_tokens,percent,7,7,3,0,4,-38.437463772081294,9.607495371584918,,-6.746215647217701
+shared,replay,all observed,joint-hicache,restore-budget-hicache,d2h_active_gb_s,percent,7,7,5,0,2,-17.83476810422101,76.93755066449552,,2.6960647586749875
+shared,replay,all observed,joint-hicache,restore-budget-hicache,cache_hit_pct,percentage points,7,7,0,7,0,0.0,0.0,0.0,
+shared,replay,first only,joint-hicache,restore-budget-hicache,output_tokens_s,percent,6,6,4,0,2,-21.881497776965077,26.91948301255982,,-0.9617984453309525
+shared,replay,first only,joint-hicache,restore-budget-hicache,requests_s,percent,6,6,4,0,2,-21.881497776965077,26.91948301255982,,-0.9617984453309525
+shared,replay,first only,joint-hicache,restore-budget-hicache,median_ttft_ms,percent,6,6,2,0,4,-13.870038745818336,29.756426738901443,,7.54831650562422
+shared,replay,first only,joint-hicache,restore-budget-hicache,median_tpot_ms,percent,6,6,2,0,4,-18.341079496145028,29.85060512459421,,1.3553020157089257
+shared,replay,first only,joint-hicache,restore-budget-hicache,median_e2e_ms,percent,6,6,2,0,4,-18.19231694220338,27.753068474370778,,5.301420654870825
+shared,replay,first only,joint-hicache,restore-budget-hicache,p95_ttft_ms,percent,6,6,2,0,4,-38.70551115383519,34.76692738329488,,2.597358454911669
+shared,replay,first only,joint-hicache,restore-budget-hicache,p95_tpot_ms,percent,6,6,2,0,4,-21.09122404737853,20.573731176350705,,3.451599898832547
+shared,replay,first only,joint-hicache,restore-budget-hicache,p95_e2e_ms,percent,6,6,2,0,4,-21.82346580364687,25.095012572943997,,1.6664009033568128
+shared,replay,first only,joint-hicache,restore-budget-hicache,host_cached_tokens,percent,6,6,0,4,2,0.0,6.731317741015408,,1.8598939579706375
+shared,replay,first only,joint-hicache,restore-budget-hicache,cpu_restored_tokens,percent,6,6,0,4,2,0.0,6.731317741015408,,1.8598939579706375
+shared,replay,first only,joint-hicache,restore-budget-hicache,h2d_bytes,percent,6,6,0,4,2,0.0,6.731317741015408,,1.8598939579706375
+shared,replay,first only,joint-hicache,restore-budget-hicache,h2d_copy_batches,percent,6,6,2,3,1,-3.9682539682539653,1.6393442622950838,,-0.9073592239742911
+shared,replay,first only,joint-hicache,restore-budget-hicache,h2d_gpu_stream_ms,percent,6,6,2,0,4,-38.437463772081294,13.232545358198,,-5.855027662403655
+shared,replay,first only,joint-hicache,restore-budget-hicache,cpu_backed_up_tokens,percent,6,6,5,0,1,-31.860579283259693,55.772994129158505,,-4.6660255427354524
+shared,replay,first only,joint-hicache,restore-budget-hicache,d2h_bytes,percent,6,6,5,0,1,-31.860579283259693,55.772994129158505,,-4.6660255427354524
+shared,replay,first only,joint-hicache,restore-budget-hicache,d2h_copy_batches,percent,6,6,3,0,3,-26.086956521739136,64.28571428571428,,1.8677585749456105
+shared,replay,first only,joint-hicache,restore-budget-hicache,d2h_gpu_stream_ms,percent,6,6,3,0,3,-52.932594456544855,89.58504775687355,,-8.86197944606848
+shared,replay,first only,joint-hicache,restore-budget-hicache,h2d_active_gb_s,percent,6,6,4,0,2,-8.765363480858813,62.436452633752616,,8.194725038219985
+shared,replay,first only,joint-hicache,restore-budget-hicache,h2d_active_mean_ms,percent,6,6,2,0,4,-36.53346780626937,13.232545358197978,,-4.992972636194382
+shared,replay,first only,joint-hicache,restore-budget-hicache,h2d_ms_per_1k_tokens,percent,6,6,2,0,4,-38.437463772081294,9.607495371584918,,-7.574052279651511
+shared,replay,first only,joint-hicache,restore-budget-hicache,d2h_active_gb_s,percent,6,6,4,0,2,-17.83476810422101,76.93755066449552,,4.603955492812184
+shared,replay,first only,joint-hicache,restore-budget-hicache,cache_hit_pct,percentage points,6,6,0,6,0,0.0,0.0,0.0,
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,output_tokens_s,percent,7,7,4,0,3,-24.753166043010367,43.27981774076353,,-1.9907899225494297
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,requests_s,percent,7,7,4,0,3,-24.753166043010367,43.27981774076353,,-1.9907899225494297
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,median_ttft_ms,percent,7,7,3,0,4,-42.92507974014701,47.509828879151605,,-0.9331610348452757
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,median_tpot_ms,percent,7,7,2,0,5,-36.3521806242206,42.53827032268171,,1.9085981937226215
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,median_e2e_ms,percent,7,7,4,0,3,-42.87410941999814,38.47829784562327,,-0.998166109640175
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,p95_ttft_ms,percent,7,7,4,0,3,-37.917112977109156,14.717909582054256,,-6.462358242551569
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,p95_tpot_ms,percent,7,7,2,0,5,-33.25828492914044,37.13085448033091,,2.045716204272585
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,p95_e2e_ms,percent,7,7,2,0,5,-37.469387411753374,38.558804988168525,,0.2394901639909186
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,host_cached_tokens,percent,7,7,3,4,0,-1.6365688487584684,0.0,,-0.5422612573843355
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,cpu_restored_tokens,percent,7,7,3,4,0,-1.6365688487584684,0.0,,-0.5422612573843355
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,h2d_bytes,percent,7,7,3,4,0,-1.6365688487584684,0.0,,-0.5422612573843355
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,h2d_copy_batches,percent,7,7,1,0,6,-1.6129032258064502,130.55555555555554,,32.72638341733318
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,h2d_gpu_stream_ms,percent,7,7,4,0,3,-42.18797982193531,30.002427197508187,,-2.4708509935334133
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,cpu_backed_up_tokens,percent,7,7,5,0,2,-44.39608269858542,32.57790368271956,,-14.51766719935833
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,d2h_bytes,percent,7,7,5,0,2,-44.39608269858542,32.57790368271956,,-14.51766719935833
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,d2h_copy_batches,percent,7,7,3,0,4,-33.333333333333336,43.75,,-3.962260485615854
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,d2h_gpu_stream_ms,percent,7,7,4,0,3,-74.50941655502828,77.06464324235824,,-17.214333485856137
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,h2d_active_gb_s,percent,7,7,3,0,4,-23.078359261651727,71.11971685527772,,1.977449568457934
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,h2d_active_mean_ms,percent,7,7,6,0,1,-60.013352710171915,5.662851258262314,,-26.51864196449587
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,h2d_ms_per_1k_tokens,percent,7,7,4,0,3,-41.561380630045285,30.002427197508162,,-1.9391047499481506
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,d2h_active_gb_s,percent,7,7,3,0,4,-28.2538585225965,118.13512986648811,,3.2574072300753487
+shared,replay,all observed,restore-budget-hicache,dynamic-hicache,cache_hit_pct,percentage points,7,7,0,7,0,0.0,0.0,0.0,
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,output_tokens_s,percent,6,6,3,0,3,-24.753166043010367,43.27981774076353,,0.7104578813599494
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,requests_s,percent,6,6,3,0,3,-24.753166043010367,43.27981774076353,,0.7104578813599494
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,median_ttft_ms,percent,6,6,3,0,3,-42.92507974014701,47.509828879151605,,-2.987034160121438
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,median_tpot_ms,percent,6,6,2,0,4,-36.3521806242206,42.53827032268171,,-0.902977807110994
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,median_e2e_ms,percent,6,6,4,0,2,-42.87410941999814,38.47829784562327,,-3.9055814999876204
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,p95_ttft_ms,percent,6,6,4,0,2,-37.917112977109156,10.610628469196115,,-9.590871741487394
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,p95_tpot_ms,percent,6,6,2,0,4,-33.25828492914044,37.13085448033091,,-1.243887729076798
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,p95_e2e_ms,percent,6,6,2,0,4,-37.469387411753374,38.558804988168525,,-1.9195691497101985
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,host_cached_tokens,percent,6,6,2,4,0,-1.6365688487584684,0.0,,-0.4536567199362018
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,cpu_restored_tokens,percent,6,6,2,4,0,-1.6365688487584684,0.0,,-0.4536567199362018
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,h2d_bytes,percent,6,6,2,4,0,-1.6365688487584684,0.0,,-0.4536567199362018
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,h2d_copy_batches,percent,6,6,1,0,5,-1.6129032258064502,130.55555555555554,,30.847755862752656
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,h2d_gpu_stream_ms,percent,6,6,4,0,2,-42.18797982193531,30.002427197508187,,-5.842753200314743
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,cpu_backed_up_tokens,percent,6,6,4,0,2,-44.39608269858542,32.57790368271956,,-8.165712339239207
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,d2h_bytes,percent,6,6,4,0,2,-44.39608269858542,32.57790368271956,,-8.165712339239207
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,d2h_copy_batches,percent,6,6,2,0,4,-33.333333333333336,43.75,,2.062012428896254
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,d2h_gpu_stream_ms,percent,6,6,3,0,3,-74.50941655502828,77.06464324235824,,-11.119038320839502
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,h2d_active_gb_s,percent,6,6,2,0,4,-23.078359261651727,71.11971685527772,,5.723506860649374
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,h2d_active_mean_ms,percent,6,6,5,0,1,-60.013352710171915,5.662851258262314,,-28.040610112986876
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,h2d_ms_per_1k_tokens,percent,6,6,4,0,2,-41.561380630045285,30.002427197508162,,-5.413655894136527
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,d2h_active_gb_s,percent,6,6,3,0,3,-28.2538585225965,118.13512986648811,,3.3227880592259007
+shared,replay,first only,restore-budget-hicache,dynamic-hicache,cache_hit_pct,percentage points,6,6,0,6,0,0.0,0.0,0.0,
+shared,replay,all observed,static-hicache,static,output_tokens_s,percent,7,7,7,0,0,-51.14356887186647,-19.882194883624194,,-37.37033520764101
+shared,replay,all observed,static-hicache,static,requests_s,percent,7,7,7,0,0,-51.14356887186647,-19.882194883624194,,-37.37033520764101
+shared,replay,all observed,static-hicache,static,median_ttft_ms,percent,7,7,0,0,7,39.39057751165538,183.93734185299283,,97.17471282216626
+shared,replay,all observed,static-hicache,static,median_tpot_ms,percent,7,7,0,0,7,24.541811102184475,95.80895103014055,,54.33205519981714
+shared,replay,all observed,static-hicache,static,median_e2e_ms,percent,7,7,0,0,7,26.72159204281044,101.79490824934514,,60.68768916617384
+shared,replay,all observed,static-hicache,static,p95_ttft_ms,percent,7,7,0,0,7,39.7682688440205,198.61165680895033,,111.89146362248765
+shared,replay,all observed,static-hicache,static,p95_tpot_ms,percent,7,7,0,0,7,27.064355503683224,108.32213657183898,,61.93080548980803
+shared,replay,all observed,static-hicache,static,p95_e2e_ms,percent,7,7,0,0,7,25.51335580062748,109.3801320842708,,64.08550714569834
+shared,replay,all observed,static-hicache,static,cache_hit_pct,percentage points,7,7,0,0,7,5.790000000000006,99.21000000000001,50.58714285714286,
+shared,replay,first only,static-hicache,static,output_tokens_s,percent,6,6,6,0,0,-51.14356887186647,-19.882194883624194,,-35.678739184619765
+shared,replay,first only,static-hicache,static,requests_s,percent,6,6,6,0,0,-51.14356887186647,-19.882194883624194,,-35.678739184619765
+shared,replay,first only,static-hicache,static,median_ttft_ms,percent,6,6,0,0,6,39.39057751165538,183.93734185299283,,99.04579532803743
+shared,replay,first only,static-hicache,static,median_tpot_ms,percent,6,6,0,0,6,24.541811102184475,95.80895103014055,,49.02539104945261
+shared,replay,first only,static-hicache,static,median_e2e_ms,percent,6,6,0,0,6,26.72159204281044,101.79490824934514,,56.37188803801803
+shared,replay,first only,static-hicache,static,p95_ttft_ms,percent,6,6,0,0,6,39.7682688440205,198.61165680895033,,114.71511356197914
+shared,replay,first only,static-hicache,static,p95_tpot_ms,percent,6,6,0,0,6,27.064355503683224,108.32213657183898,,59.32507278429271
+shared,replay,first only,static-hicache,static,p95_e2e_ms,percent,6,6,0,0,6,25.51335580062748,109.3801320842708,,59.835721865406974
+shared,replay,first only,static-hicache,static,cache_hit_pct,percentage points,6,6,0,0,6,5.790000000000006,99.21000000000001,46.028333333333336,

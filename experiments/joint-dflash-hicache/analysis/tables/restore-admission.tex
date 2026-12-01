@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Restore-admission events summed by scope. Deferrals count scheduler events and can include repeated attempts for the same request. Both policies took only age-qualified bypasses in these samples. The short probe is a diagnostic fixture.}
+\label{tab:restore-admission}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Scope & Policy & Ordinary tokens & Bypassed tokens & Deferrals & Aged bypass passes \\
+\midrule
+Timed campaign & Restore budget & 127 & 1,051,598 & 14,206 & 692 \\
+Timed campaign & Joint policy & 0 & 1,074,765 & 15,300 & 706 \\
+Short probe & Restore budget & 672 & 19,731 & 11,614 & 340 \\
+Short probe & Joint policy & 1,632 & 18,687 & 10,755 & 319 \\
+\bottomrule
+\end{tabular}
+\end{table*}

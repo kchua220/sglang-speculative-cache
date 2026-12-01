@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Shared-prefix replay at c64 and 24,576 GPU KV tokens. TTFT, TPOT and E2E use medians unless marked P95. H2D time sums GPU-stream intervals. A dash denotes an absent transfer metric. An asterisk marks the reused Phase 4 result.}
+\label{tab:tight-replay-metrics}
+\begin{tabular}{@{}clrrrrrrr@{}}
+\toprule
+Round & Configuration & Req/s & TTFT (s) & P95 TTFT (s) & TPOT (ms) & E2E (s) & Hit (\%) & H2D (s) \\
+\midrule
+1 & Static b16\textsuperscript{*} & 3.96 & 13.09 & 14.20 & 17.2 & 14.32 & 22.01 & \textemdash{} \\
+1 & Dynamic width & 3.86 & 13.20 & 15.09 & 18.3 & 14.91 & 19.07 & \textemdash{} \\
+1 & Static + HiCache & 1.93 & 25.91 & 31.11 & 33.6 & 28.89 & 99.95 & 46.8 \\
+1 & Dynamic + HiCache & 1.00 & 47.10 & 69.14 & 60.9 & 59.02 & 99.95 & 78.6 \\
+1 & Restore budget & 1.44 & 26.88 & 42.92 & 38.8 & 33.72 & 99.95 & 45.4 \\
+1 & Joint policy & 1.35 & 34.14 & 51.13 & 42.4 & 40.79 & 99.95 & 48.5 \\
+2 & Static b16 & 3.99 & 13.01 & 14.06 & 16.9 & 14.20 & 22.01 & \textemdash{} \\
+2 & Dynamic width & 3.89 & 13.11 & 14.97 & 18.2 & 14.82 & 19.07 & \textemdash{} \\
+2 & Static + HiCache & 2.13 & 24.23 & 27.52 & 32.2 & 26.86 & 99.95 & 41.2 \\
+2 & Dynamic + HiCache & 1.97 & 26.13 & 30.79 & 32.4 & 29.44 & 99.95 & 44.3 \\
+2 & Restore budget & 1.64 & 29.36 & 35.32 & 39.0 & 34.85 & 99.95 & 53.4 \\
+2 & Joint policy & 1.40 & 35.80 & 43.42 & 46.0 & 42.78 & 99.95 & 56.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}

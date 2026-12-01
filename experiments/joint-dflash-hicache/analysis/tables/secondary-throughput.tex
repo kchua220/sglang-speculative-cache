@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Output tokens/s for the two secondary workloads. Multi-turn throughput is total tokens divided by the sum of the four turn durations. HC denotes HiCache. Both restore-budget and joint use dynamic DFlash and HiCache.}
+\label{tab:secondary-throughput}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Workload & Client cap & KV tokens & Static b16 & Dynamic & Static HC & Dynamic HC & Restore budget & Joint \\
+\midrule
+Multi-turn & 64 & 24,576 & 608 & 689 & 494 & 472 & 474 & 428 \\
+Multi-turn & 16 & 45,056 & 712 & 581 & 599 & 566 & 524 & 548 \\
+Generation-heavy & 64 & 24,576 & 1,650 & 1,700 & 1,310 & 1,133 & 1,168 & 1,121 \\
+Generation-heavy & 16 & 45,056 & 1,574 & 1,499 & 1,219 & 1,191 & 1,240 & 1,230 \\
+\bottomrule
+\end{tabular}
+\end{table*}

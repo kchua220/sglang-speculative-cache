@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Shared-prefix replay throughput in output tokens/s. An asterisk marks a reused Phase 4 observation. The two tight c64 rounds use the same input seed. HC denotes HiCache. Both restore-budget and joint use dynamic DFlash and HiCache.}
+\label{tab:shared-replay}
+\begin{tabular}{@{}rrcrrrrrr@{}}
+\toprule
+KV tokens & Concurrency & Round & Static b16 & Dynamic & Static HC & Dynamic HC & Restore budget & Joint \\
+\midrule
+24,576 & 4 & 1 & 341\textsuperscript{*} & 350 & 182 & 209 & 210 & 199 \\
+24,576 & 16 & 1 & 494\textsuperscript{*} & 494 & 285 & 261 & 277 & 216 \\
+24,576 & 64 & 1 & 507\textsuperscript{*} & 495 & 248 & 128 & 184 & 173 \\
+24,576 & 64 & 2 & 511 & 498 & 273 & 252 & 210 & 179 \\
+45,056 & 4 & 1 & 565\textsuperscript{*} & 570 & 432 & 447 & 438 & 421 \\
+45,056 & 16 & 1 & 997\textsuperscript{*} & 936 & 766 & 602 & 556 & 705 \\
+45,056 & 64 & 1 & 1,122\textsuperscript{*} & 1,371 & 899 & 904 & 680 & 755 \\
+\bottomrule
+\end{tabular}
+\end{table*}

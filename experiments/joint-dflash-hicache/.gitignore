@@ -1,2 +1,5 @@
 /runs/
 __pycache__/
+!/analysis/data/*.csv
+!/analysis/figures/*.pdf
+!/analysis/figures/*.png

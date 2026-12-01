@@ -1,0 +1,39 @@
+{
+  "phase4_excluded_attempts": [
+    {
+      "cell": "shared-c4-kv49152-r1-static-b16",
+      "run": "baseline-b16",
+      "status": "failed"
+    }
+  ],
+  "phase5c_cell_sources": {
+    "Phase 4": 6,
+    "Phase 5C": 60
+  },
+  "phase5c_cells_by_workload": {
+    "generation": 12,
+    "multiturn": 12,
+    "shared": 42
+  },
+  "phase5c_measured_requests": 15360,
+  "rows": {
+    "contrast_summary": 658,
+    "cross_campaign": 16,
+    "phase4_matched_effects": 22,
+    "phase4_measurements": 28,
+    "phase5c_matched_effects": 360,
+    "phase5c_measurements": 144,
+    "restore_admission": 10,
+    "same_seed_repeats": 12,
+    "width_distribution": 225,
+    "workload_throughput": 66
+  },
+  "source_sha256": {
+    "runpod-phase4-2026-11-30/audit.json": "697b7fe055b30f1410dc525ac619672902fd22bd71b0b26288732bd4a3a93cc4",
+    "runpod-phase4-2026-11-30/summary.csv": "0a29ad0c71286ea3c1c9a54e7c34c07997e8962c2d262e3934d920112b0ac7ff",
+    "runpod-phase5c-2026-11-30/audit.json": "bddd5fb0e3163d7f490ca0d7c82e44b587814c123e856e42590d8617f80a9d17",
+    "runpod-phase5c-2026-11-30/summary.csv": "3b50fcf96df8158699bf857e0d6828b830d6835dc8956682412f729f7c7083b6",
+    "runpod-phase5c-preflight-2026-11-30/preflight-summary.json": "f3c3c9a9b0f0c1fe4ae69b771601f7f4577a0f72b8830522250537a8d126aded"
+  },
+  "verified_fixture_files": 25
+}
