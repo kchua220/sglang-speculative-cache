@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-from run import ROOT, http, stop_group, wait_ready, write_json
+from run import ROOT, digest, http, stop_group, wait_ready, write_json
 from validate_policy import read_json
 
 
@@ -47,10 +47,21 @@ def read_probes(root):
     validation = read_json(root / "validation.json")
     control = next(c for c in manifest["cells"] if c["variant"] == "dynamic-hicache")
     control_path = root / control["name"]
-    fixture = [
-        json.loads(line)
-        for line in Path(control["fixture"]["path"]).read_text().splitlines()
-    ]
+    archived = Path(control["fixture"]["path"])
+    fixture_path = next(
+        (
+            path
+            for path in (
+                root / archived.name,
+                root.parent / archived.parent.name / archived.name,
+            )
+            if path.is_file()
+        ),
+        archived,
+    )
+    if digest(fixture_path) != control["fixture"]["sha256"]:
+        raise ValueError(f"Fixture differs from the manifest: {fixture_path}")
+    fixture = [json.loads(line) for line in fixture_path.read_text().splitlines()]
     probes = []
     for kind in ("isolated", "pressure"):
         reference_outputs = read_json(control_path / f"greedy-{kind}.json")

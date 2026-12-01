@@ -179,12 +179,16 @@ class SpecPolicyController:
             return
         counts = self.restore_admission_ct
         counts["deferred_request_ct"] += admission.deferred_requests
-        counts["regular_token_ct"] += admission.restored_tokens - admission.bypass_tokens
+        counts["regular_token_ct"] += (
+            admission.restored_tokens - admission.bypass_tokens
+        )
         counts["bypass_token_ct"] += admission.bypass_tokens
         counts["bypass_pass_ct"] += bool(admission.bypass_tokens)
         counts["aged_bypass_pass_ct"] += admission.bypass_wait_ms is not None
         if self._trace is not None:
-            self._write(_RestoreAdmissionTrace(admission, self.plan.restore_budget_tokens))
+            self._write(
+                _RestoreAdmissionTrace(admission, self.plan.restore_budget_tokens)
+            )
 
     def close(self) -> None:
         if self._trace is not None:

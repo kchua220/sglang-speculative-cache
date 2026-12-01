@@ -20,6 +20,8 @@
 
 SGLang is an open-source inference framework for large language, vision-language, and diffusion models, optimized for agentic workloads, large-scale serving, and RL rollouts. [SGLang Diffusion](https://docs.sglang.io/docs/sglang-diffusion) is its built-in image and video generation engine, included in this repository and the `sglang` Python package.
 
+This research branch includes the [Joint Prefix Cache Management for Speculative LLM Serving](experiments/joint-dflash-hicache/README.md) project, with its joint DFlash–HiCache controller, evaluation, and reproducible figures.
+
 👋 Get started below, or meet the community at [SGLang Events](https://www.sglang.io/events), including meetups, developer meetings, workshops, and office hours.
 
 ## Get Started

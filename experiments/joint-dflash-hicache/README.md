@@ -1,11 +1,42 @@
-# Joint DFlash width and HiCache campaign
+# Joint prefix cache management for speculative LLM serving
 
-The primary comparison crosses DFlash block size 16 with the width policy off/on
-and HiCache off/on. Every cell uses one GPU, BF16 weights and KV, the same target
-and draft attention backend, page size, and explicit GPU KV capacity. GPU radix
-caching is enabled in all cells. HiCache uses a 12 GB CPU budget with direct I/O,
-layer-first layout, and write-through. The runner checks the resolved server
-settings and effective token capacity before admitting measurements.
+Long prompts under GPU KV memory pressure create two competing demands.
+DFlash spends GPU time verifying speculative tokens. HiCache restores reused
+prefixes from CPU memory and consumes GPU KV slots and transfer time. This
+project evaluates whether the scheduler can coordinate both decisions.
+
+The individual contribution adds cache-pressure and transfer-cost observations,
+restore-budget admission with age bypasses, and an opt-in joint policy that can
+narrow verification under restore pressure. The admission-only ablation keeps
+the existing width search. The individual work also includes the policy tests,
+measurement counters, fixed-input experiment harness, and six-way evaluation.
+
+The inherited checkout at `1ab63486f4` contains DFlash block verification,
+goodput-driven width selection, narrow-width CUDA graphs, HiCache and its
+UnifiedRadixCache integration, and the native serving benchmark. The joint
+controller uses these components and retains full-block KV reservations.
+
+## Evaluation at a glance
+
+Phase 4 crosses static b16 versus dynamic width with HiCache off versus on.
+Phase 5C adds restore-budget and joint, for 66 cells across shared-prefix,
+multi-turn, and generation-heavy workloads. Each matched comparison uses the
+same BF16 model revisions, FlashInfer backend, page size, and effective GPU
+KV capacity. HiCache uses a 12 GB write-through CPU cache with direct I/O and
+layer-first layout.
+
+Joint beat dynamic + HiCache in two of seven shared-prefix replay observations.
+At tight c64, joint raised final-turn multi-turn cache reuse from 43.0% to 81.3%,
+while throughput fell from 279 to 261 output tokens/s. At that same shared-prefix
+pressure point, joint narrowed verification and trailed the restore-budget
+ablation in both rounds. Transfer time varied substantially at the same copy
+volume, and concurrent greedy equivalence remains unresolved. Only one
+operating point had a same-seed repeat.
+
+The checked-in data can regenerate the figures and LaTeX tables on CPU.
+The full phase-level analysis also uses the original raw archive.
+[Rebuild instructions and output index](analysis/README.md) ·
+[Findings, hypotheses, limitations, and attribution](analysis/findings.md)
 
 ## Plan on CPU
 
@@ -17,6 +48,7 @@ python3 "$exp/run.py" smoke --output "$exp/runs/smoke-plan"
 python3 "$exp/run.py" pilot --output "$exp/runs/pilot-plan"
 python3 "$exp/run.py" baseline --baseline-width 8 --output "$exp/runs/b8-plan"
 python3 "$exp/run.py" full --output "$exp/runs/full-plan"
+python3 "$exp/run.py" comparative --roomy-cap 45056 --output "$exp/runs/comparative-plan"
 ```
 
 | Mode | Primary cells | Purpose |
@@ -25,6 +57,7 @@ python3 "$exp/run.py" full --output "$exp/runs/full-plan"
 | `pilot` | 24 | All four variants × c4/c16/c64 × two KV caps, one repetition |
 | `baseline` | 12 | Static width 16, 8, or 4, with both cache settings |
 | `full` | 72 | The 24-cell matrix at three paired seeds, with variant order rotated |
+| `comparative` | 66 | Six configurations, three workloads, and a same-seed tight c64 repeat |
 
 Dry runs write commands and fixtures using only the standard library. Output
 directories must be new. `--offset` and `--limit` select zero-based contiguous
@@ -47,10 +80,11 @@ untimed population and replay on the same workload before the final flush.
 The warm-up results live under each cell's `warmup/` folder and are excluded
 from the measured results. Dynamic policy state can carry over from warm-up.
 
-The initial capacity caps are 49,152 and 24,576 tokens. Both are hypotheses until
-the smoke and pilot observe effective capacity and pressure. A matched cap controls
-logical KV capacity. It can still produce different admission behavior at c64
-because width, staging, generation, and request lengths affect live demand.
+The early roomy-cap attempt requested 49,152 tokens and resolved to 47,586.
+The archived comparisons use 45,056 for the roomy cap and 24,576 for the tight
+cap. Pass `--roomy-cap 45056` for GPU runs at the measured points. A matched cap
+controls logical KV capacity. Live demand can vary with width, staging,
+generation, and request lengths.
 
 Optional secondary cells run at the tight cap and c16/c64. Add
 `--secondary multiturn generation` for 64 four-turn generated chat sessions or 128
@@ -349,3 +383,37 @@ against dynamic + HiCache. It also gives median TTFT on the identical-text
 subset of each pair. These comparisons hold token counts fixed while reporting
 remaining content differences. Per-phase GPU utilization uses 1 Hz samples
 within the approximate client timing window.
+
+## Reproducibility and archived source
+
+- The GPU campaign used an RTX 5090 with driver `595.112.07`, Linux x86-64,
+  Python 3.12.3, PyTorch `2.14.1+cu130`, FlashInfer `0.7.1`, and
+  Transformers `5.19.0`. The manifests capture package snapshots and resolved
+  launch arguments. The campaign did not record a base image digest. The
+  Docker build recipe provides a pinned setup path for new runs.
+- The runtime measured in Phase 5C is preserved byte for byte at
+  `f491e9cb5c`. The measured runner and fixture client are preserved at
+  `6578cac32a`. The manifests originally recorded the inherited commit
+  `1ab63486f4` plus the modified source hashes because the campaign ran from a
+  working tree. The submission adds runtime formatting and portable archive
+  lookup. The default thresholds and controller behavior are the measured ones.
+- Standalone runner snapshots for Phase 3 (`b53d2dc2`), Phase 4
+  (`36c03196`), Phase 5B (`229f2bb5`, `1938f155`, `5a1c9c8f`), and
+  the Phase 5C preflight (`9f252216`) are unavailable. These are prefixes of
+  SHA-256 hashes recorded in the archived manifests. The archive retains
+  resolved commands, fixtures, package snapshots, and results. The earlier
+  Phase 5B controller is reconstructible by reversing the later phase-level
+  telemetry additions and checking its archived SHA-256.
+- For a new comparison, generate the 66-cell plan and use `--execute`,
+  `--offset`, and `--limit` to select each block on a configured GPU.
+  `--reuse-phase4` verifies the archived base revision, model revisions,
+  fixture, server settings, and effective KV caps. It accepts the preserved
+  Phase 4 baseline after the experiment sources are committed. Phase 5C
+  refreshed the six static HiCache cells after observing transfer drift
+  and reused only the six static cells without HiCache in the final analysis.
+- The complete raw campaign archive is stored locally under `runs/`. The
+  repository contains compact derived tables, figures, and source. To render
+  those outputs from a fresh clone, run `analysis/plot.py` and
+  `analysis/make_tables.py` as described in the analysis README. To regenerate
+  the underlying statistics, supply the original raw directories to
+  `analysis/analyze.py`.

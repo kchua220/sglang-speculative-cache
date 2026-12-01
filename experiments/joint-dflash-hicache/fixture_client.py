@@ -20,18 +20,23 @@ def main():
                 rows = [json.loads(line) for line in fixture]
             if len(rows) != self.args.num_prompts:
                 raise ValueError("Token fixture size differs from --num-prompts")
-            valid_ids = set(tokenizer.get_vocab().values()) - set(tokenizer.all_special_ids)
+            valid_ids = set(tokenizer.get_vocab().values()) - set(
+                tokenizer.all_special_ids
+            )
             requests = []
             for row in rows:
                 ids = row["input_ids"]
                 if any(token not in valid_ids for token in ids):
-                    raise ValueError("Token fixture contains IDs outside the pinned tokenizer vocabulary")
-                requests.append(DatasetRow(
-                    prompt=ids, prompt_len=len(ids), output_len=row["output_len"]
-                ))
+                    raise ValueError(
+                        "Token fixture contains IDs outside the pinned tokenizer vocabulary"
+                    )
+                requests.append(
+                    DatasetRow(
+                        prompt=ids, prompt_len=len(ids), output_len=row["output_len"]
+                    )
+                )
             return requests
 
-    # The CLI accepts "custom". Replace only its loader in this client process.
     DATASET_MAPPING["custom"] = TokenFixture
     serving.cli_main()
 
